@@ -39,7 +39,7 @@ function MonedaChina({ caracteres, label }: { caracteres: [string, string, strin
       viewBox="0 0 240 240"
       role="img"
       aria-label={label}
-      className="h-44 w-44 drop-shadow-[0_10px_18px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:drop-shadow-[0_0_18px_rgba(212,175,55,0.75)] sm:h-52 sm:w-52"
+      className="h-40 w-40 drop-shadow-[0_10px_18px_rgba(0,0,0,0.7)] transition-all duration-500 group-hover:drop-shadow-[0_0_18px_rgba(212,175,55,0.75)] sm:h-44 sm:w-44"
     >
       <defs>
         <radialGradient id={`coinFace-${label}`} cx="35%" cy="30%" r="75%">
@@ -111,7 +111,7 @@ function MonedaPortal({ modulo }: { modulo: Modulo }) {
   return (
     <Link
       href={modulo.href}
-      className="group flex flex-col items-center rounded-2xl px-4 py-6 text-center outline-none transition-transform duration-300 focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0a0a0a]"
+      className="group flex flex-col items-center rounded-2xl px-4 py-1.5 text-center outline-none transition-transform duration-300 focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0a0a0a]"
       aria-label={modulo.cta}
     >
       <div className="relative">
@@ -121,8 +121,8 @@ function MonedaPortal({ modulo }: { modulo: Modulo }) {
         </div>
       </div>
 
-      <div className="mt-7 max-w-[18rem]">
-        <p className="mb-2 text-[11px] uppercase tracking-[0.35em] text-[#d4af37]/70">
+      <div className="mt-4 max-w-[18rem]">
+        <p className="mb-1.5 text-[11px] uppercase tracking-[0.35em] text-[#d4af37]/70">
           Moneda {MODULOS.indexOf(modulo) + 1}
         </p>
         <h2 className="text-xl font-semibold tracking-wide text-[#f3e7c2] transition-colors duration-300 group-hover:text-[#fff6cf] sm:text-2xl">
@@ -144,24 +144,50 @@ function MonedaPortal({ modulo }: { modulo: Modulo }) {
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0a0a0a] px-6 py-16 text-[#f5efe6]">
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0a0a0a] px-6 py-4 text-[#f5efe6] sm:py-4">
       {/* Obsidian atmosphere */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.16),_transparent_50%),radial-gradient(ellipse_at_80%_80%,_rgba(120,72,20,0.18),_transparent_45%),radial-gradient(ellipse_at_20%_70%,_rgba(212,175,55,0.08),_transparent_40%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(212,175,55,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(212,175,55,0.5)_1px,transparent_1px)] [background-size:48px_48px]" />
       <div className="pointer-events-none absolute top-0 left-1/2 h-px w-[70%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#d4af37]/50 to-transparent" />
 
-      <header className="relative z-10 mb-14 text-center sm:mb-16">
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.45em] text-[#d4af37]/85 sm:text-sm">
+      <header className="relative z-10 mb-4 text-center sm:mb-4">
+        <p className="mb-1 text-xs font-medium uppercase tracking-[0.45em] text-[#d4af37]/85 sm:text-sm">
           Sabiduría ancestral · Libro de las Mutaciones
         </p>
-        <h1 className="font-serif text-4xl font-semibold tracking-[0.04em] text-[#f7f1df] sm:text-5xl md:text-6xl">
+        <a
+          href="https://a.co/d/0fXPPW74"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ver libro I Ching y Jung en Amazon"
+          className="mx-auto my-3 block w-24 overflow-hidden rounded-2xl border border-amber-500/30 shadow-lg transition duration-300 hover:-translate-y-0.5 hover:border-amber-400/70 hover:shadow-amber-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] sm:w-28 md:w-32"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/iching_libro_amazon.jpg"
+            alt="Portada del libro I Ching y Jung"
+            width={768}
+            height={1376}
+            className="h-auto w-full rounded-2xl object-cover"
+          />
+        </a>
+        <p className="mb-1 text-xs font-semibold tracking-wide text-[#fff3c4]">
+          <a
+            href="https://a.co/d/0fXPPW74"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-amber-500/60 underline-offset-4 transition hover:text-white hover:decoration-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]"
+          >
+            Ver en Amazon ↗
+          </a>
+        </p>
+        <h1 className="font-serif text-3xl font-semibold tracking-[0.04em] text-[#f7f1df] sm:text-4xl md:text-5xl">
           El Oráculo Chino
-          <span className="mt-2 block text-[#d4af37]">I Ching</span>
+          <span className="mt-1 block text-[#d4af37]">I Ching</span>
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#ddd2b8]/85 sm:text-lg">
+        <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-[#eee6d4] sm:text-base">
           Tres monedas antiguas. Tres puertas al oráculo. Elige una para comenzar tu consulta.
         </p>
-        <div className="mx-auto mt-8 flex items-center justify-center gap-4 text-[#d4af37]/60">
+        <div className="mx-auto mt-2 flex items-center justify-center gap-4 text-[#d4af37]/60">
           <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#d4af37]/60 sm:w-24" />
           <span className="text-2xl leading-none" aria-hidden="true">☯</span>
           <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#d4af37]/60 sm:w-24" />
@@ -169,7 +195,7 @@ export default function Home() {
       </header>
 
       <section
-        className="relative z-10 grid w-full max-w-6xl grid-cols-1 gap-10 md:grid-cols-3 md:gap-6 lg:gap-10"
+        className="relative z-10 grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-3 md:gap-6 lg:gap-10"
         aria-label="Módulos del I Ching"
       >
         {MODULOS.map((modulo) => (
@@ -177,7 +203,7 @@ export default function Home() {
         ))}
       </section>
 
-      <footer className="relative z-10 mt-16 text-center">
+      <footer className="relative z-10 mt-8 text-center">
         <p className="text-xs uppercase tracking-[0.35em] text-[#d8ccb2]/45">
           Toca una moneda para entrar al oráculo
         </p>
