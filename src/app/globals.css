@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #f5efe6;
+  --gold: #d4af37;
+  --gold-soft: #f0dca0;
+  --ink: #141210;
+  --obsidian: #0b0b0b;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Georgia", "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Círculo de las Estaciones — Ciclos de 28 Días</title>
+  <style>
+    :root {
+      --bg-base: #0f131a;
+      --bg-card: #161c26;
+      --gold: #d4af37;
+      --gold-soft: #9e8238;
+      --jade: #3c8d7a;
+      --crimson: #b83b3b;
+      --text-main: #ece6d8;
+      --text-muted: #9aa3b2;
+      --border-subtle: rgba(212, 175, 55, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(circle at 50% 0%, #1e2634 0%, #0a0d12 90%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .shell {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+      overflow: hidden;
+    }
+    header {
+      padding: 24px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(212,175,55,0.08) 0%, transparent 100%);
+    }
+    header .eyebrow {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: normal;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      padding: 24px;
+    }
+    @media (max-width: 840px) { .content-grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: #1b222d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: #10141b;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      color: var(--text-main);
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .circles-picker {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .c-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .c-btn:hover { transform: scale(1.1); }
+    .c-btn.yang { background: #090b0e; }
+    .c-btn.yin { background: #f3ead8; }
+    .btn-gold {
+      width: 100%;
+      background: linear-gradient(135deg, #d4af37 0%, #9f7d24 100%);
+      color: #0d1015;
+      border: none;
+      padding: 12px;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: bold;
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(212,175,55,0.25);
+      transition: transform 0.15s;
+    }
+    .btn-gold:hover { transform: translateY(-1px); }
+    .wheel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    svg#cycle-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,0.6));
+    }
+    .history-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .history-item {
+      background: #10141b;
+      border-left: 3px solid var(--gold);
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .history-meta {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="eyebrow">Regla de las Cuatro Semanas (Página 4 del Oráculo)</div>
+      <h1>El Círculo de las Estaciones & Ciclos de 28 Días</h1>
+      <p>Monitoreo biorítmico de sincronicidad y maduración arquetípica</p>
+    </header>
+
+    <div class="content-grid">
+      <div class="panel">
+        <h3 style="color:var(--gold); margin-bottom:14px; font-size:1.1rem;">Registrar Nueva Consulta</h3>
+        <div class="form-group">
+          <label>Pregunta o Inquietud:</label>
+          <input type="text" id="q-input" placeholder="Ej. ¿Cómo evoluciona mi enfoque laboral?" />
+        </div>
+        <div class="form-group">
+          <label>Combinación (Toque para alternar ● / ○):</label>
+          <div class="circles-picker" id="picker-row"></div>
+        </div>
+        <div class="form-group">
+          <label>Reflexión / Notas del Ciclo:</label>
+          <textarea id="notes-input" placeholder="¿Qué sintonía o sincronicidad observa hoy?"></textarea>
+        </div>
+        <button class="btn-gold" onclick="saveCycleEntry()">Guardar en el Ciclo de 28 Días</button>
+      </div>
+
+      <div class="panel wheel-container">
+        <svg id="cycle-svg" viewBox="0 0 400 400"></svg>
+        <div style="font-size:0.82rem; color:var(--text-muted); text-align:center; margin-top:12px;">
+          El mandala muestra el progreso del ciclo lunar/vital de 28 días. Cada nodo representa una consulta sincronizada.
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin:0 24px 24px 24px;">
+      <h3 style="color:var(--gold); margin-bottom:12px;">Historial de Ciclos y Maduración</h3>
+      <div class="history-list" id="history-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const HEXAGRAMS = [
+      { code: "101110", hex: 49, name: "Ko (La Revolución)" },
+      { code: "000111", hex: 12, name: "P'i (El Estancamiento)" },
+      { code: "111000", hex: 11, name: "T'ai (La Paz)" },
+      { code: "000110", hex: 45, name: "Ts'ui (La Reunión)" },
+      { code: "111101", hex: 14, name: "Ta Yu (La Posesión de lo Grande)" },
+      { code: "001110", hex: 31, name: "Hsien (El Influjo)" },
+      { code: "110110", hex: 58, name: "Tui (Lo Sereno, El Lago)" },
+      { code: "001001", hex: 52, name: "Ken (El Aquietamiento)" },
+      { code: "110001", hex: 41, name: "Sun (La Merma)" },
+      { code: "000101", hex: 35, name: "Chin (El Progreso)" },
+      { code: "101101", hex: 30, name: "Li (Lo Adherente, El Fuego)" },
+      { code: "001101", hex: 56, name: "Lü (El Andariego)" },
+      { code: "111110", hex: 43, name: "Kuai (La Resolución)" },
+      { code: "011110", hex: 28, name: "Ta Kuo (La Preponderancia de lo Grande)" },
+      { code: "111010", hex: 5, name: "Hsü (La Espera)" },
+      { code: "010111", hex: 6, name: "Sung (El Conflicto)" }
+    ];
+
+    let currentBits = [1, 0, 1, 1, 1, 0];
+    let entries = JSON.parse(localStorage.getItem('iching_cycles') || '[]');
+
+    function renderPicker() {
+      const row = document.getElementById('picker-row');
+      row.innerHTML = '';
+      currentBits.forEach((b, idx) => {
+        const btn = document.createElement('div');
+        btn.className = 'c-btn ' + (b === 1 ? 'yang' : 'yin');
+        btn.onclick = () => {
+          currentBits[idx] = currentBits[idx] === 1 ? 0 : 1;
+          renderPicker();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function saveCycleEntry() {
+      const q = document.getElementById('q-input').value.trim() || 'Consulta del Ciclo';
+      const notes = document.getElementById('notes-input').value.trim() || 'Sin notas adicionales.';
+      const code = currentBits.join('');
+      const hexObj = HEXAGRAMS.find(h => h.code === code) || { hex: 49, name: "Ko (La Revolución)" };
+
+      entries.unshift({
+        date: new Date().toLocaleDateString('es-MX', { month: 'short', day: 'numeric', year: 'numeric' }),
+        question: q,
+        circles: code.split('').map(b => b === '1' ? '●' : '○').join(' '),
+        hex: `Hex. ${hexObj.hex} — ${hexObj.name}`,
+        notes
+      });
+
+      localStorage.setItem('iching_cycles', JSON.stringify(entries));
+      document.getElementById('q-input').value = '';
+      document.getElementById('notes-input').value = '';
+      renderCycleApp();
+    }
+
+    function renderWheel() {
+      const svg = document.getElementById('cycle-svg');
+      const cx = 200, cy = 200, r = 140;
+      let html = `
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#10141b" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="${cx}" cy="${cy}" r="${r - 36}" fill="#161c26" stroke="#9e8238" stroke-width="1.5"/>
+        <circle cx="${cx}" cy="${cy}" r="28" fill="#0f131a" stroke="#d4af37" stroke-width="2"/>
+        <text x="${cx}" y="${cy - 4}" fill="#d4af37" font-size="10" font-family="Trebuchet MS" text-anchor="middle">CICLO</text>
+        <text x="${cx}" y="${cy + 14}" fill="#fff" font-size="14" font-family="Georgia" text-anchor="middle">28 DÍAS</text>
+      `;
+
+      for (let i = 0; i < 28; i++) {
+        const angle = (i * (360 / 28) - 90) * Math.PI / 180;
+        const x1 = cx + (r - 10) * Math.cos(angle);
+        const y1 = cy + (r - 10) * Math.sin(angle);
+        const x2 = cx + r * Math.cos(angle);
+        const y2 = cy + r * Math.sin(angle);
+        const isMajor = i % 7 === 0;
+        html += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isMajor ? '#d4af37' : 'rgba(212,175,55,0.3)'}" stroke-width="${isMajor ? 2 : 1}"/>`;
+      }
+
+      entries.slice(0, 8).forEach((e, idx) => {
+        const angle = ((idx * 3.5) * (360 / 28) - 90) * Math.PI / 180;
+        const px = cx + (r - 55) * Math.cos(angle);
+        const py = cy + (r - 55) * Math.sin(angle);
+        html += `
+          <circle cx="${px}" cy="${py}" r="12" fill="#d4af37" stroke="#0f131a" stroke-width="2"/>
+          <text x="${px}" y="${py + 4}" fill="#0f131a" font-size="10" font-family="Trebuchet MS" font-weight="bold" text-anchor="middle">${idx + 1}</text>
+        `;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      if (entries.length === 0) {
+        list.innerHTML = '<p style="font-style:italic; color:var(--text-muted);">Aún no hay registros en su ciclo. Guarde su primera consulta arriba.</p>';
+        return;
+      }
+      list.innerHTML = entries.map((en, index) => `
+        <div class="history-item">
+          <div class="history-meta">
+            <span>Nodo #${entries.length - index} • ${en.date}</span>
+            <span style="color:var(--text-main); font-weight:bold; letter-spacing:2px;">${en.circles}</span>
+          </div>
+          <div style="font-weight:bold; color:#fff; margin-bottom:2px;">${en.question} (${en.hex})</div>
+          <div style="color:var(--text-muted); font-size:0.86rem;">Nota: ${en.notes}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCycleApp() {
+      renderPicker();
+      renderWheel();
+      renderHistory();
+    }
+
+    renderCycleApp();
+  </script>
+</body>
+</html>

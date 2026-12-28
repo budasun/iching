@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Oráculo Chino — Cómo Leer su Destino / 1</title>
+  <style>
+    :root {
+      --bg-paper: #e6d7b9;
+      --bg-paper-light: #f3e9d2;
+      --bg-paper-dark: #cbb792;
+      --ink-indigo: #1a2a3a;
+      --ink-indigo-soft: #2c4257;
+      --ink-sepia: #2b2116;
+      --ink-gold: #c69c53;
+      --border-ink: #3a2e21;
+      --accent-crimson: #8b261d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: #161d24;
+      background-image: radial-gradient(circle at 50% 20%, #243342 0%, #10161c 100%);
+      color: var(--ink-sepia);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1080px;
+      background: var(--bg-paper);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(58,46,33,0.03) 0px, rgba(58,46,33,0.03) 1px, transparent 1px, transparent 4px),
+        radial-gradient(ellipse at center, var(--bg-paper-light) 0%, var(--bg-paper) 65%, var(--bg-paper-dark) 100%);
+      border: 4px double var(--ink-indigo);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65), inset 0 0 40px rgba(80, 60, 30, 0.25);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    header.vintage-banner {
+      background: var(--ink-indigo);
+      color: var(--ink-gold);
+      text-align: center;
+      padding: 22px 16px 18px;
+      border-bottom: 4px solid var(--ink-gold);
+    }
+
+    header.vintage-banner .kicker {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #d8c7a3;
+      margin-bottom: 6px;
+    }
+
+    header.vintage-banner h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 1px 2px 0px rgba(0,0,0,0.6);
+      margin-bottom: 6px;
+    }
+
+    header.vintage-banner .subtitle {
+      font-style: italic;
+      font-size: 0.98rem;
+      color: #f0e3c6;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    nav.tabs {
+      display: flex;
+      background: var(--ink-indigo-soft);
+      border-bottom: 2px solid var(--border-ink);
+      flex-wrap: wrap;
+    }
+
+    nav.tabs button {
+      flex: 1;
+      min-width: 140px;
+      padding: 13px 12px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(255,255,255,0.12);
+      color: #e6d7b9;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: bold;
+      font-size: 0.88rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    nav.tabs button:last-child { border-right: none; }
+    nav.tabs button:hover { background: rgba(255,255,255,0.08); }
+    nav.tabs button.active {
+      background: var(--bg-paper-light);
+      color: var(--ink-indigo);
+      box-shadow: inset 0 3px 0 var(--accent-crimson);
+    }
+
+    .tab-panel { display: none; padding: 24px; }
+    .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .ritual-box {
+      background: rgba(255, 252, 244, 0.55);
+      border: 2px solid var(--border-ink);
+      padding: 20px;
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+
+    .question-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .question-input-group label {
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: var(--ink-indigo);
+    }
+
+    .question-input-group input {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: 'Georgia', serif;
+      font-size: 1rem;
+      background: #fbf6eb;
+      border: 1px solid var(--border-ink);
+      border-radius: 3px;
+      color: var(--ink-sepia);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      background: var(--ink-indigo);
+      color: var(--ink-gold);
+      border: 2px solid var(--ink-gold);
+      padding: 12px 24px;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: bold;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary:hover { background: #24394e; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-secondary {
+      background: var(--bg-paper-light);
+      color: var(--ink-indigo);
+      border: 1.5px solid var(--ink-indigo);
+      padding: 10px 16px;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover { background: #e2d1af; }
+
+    .coins-table-surface {
+      background: #231a12;
+      background-image: radial-gradient(circle at center, #33261a 0%, #1a130d 100%);
+      border: 3px solid #594631;
+      border-radius: 6px;
+      padding: 20px 14px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: inset 0 4px 15px rgba(0,0,0,0.7);
+    }
+
+    .coins-hint {
+      color: #cbb792;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .coins-row {
+      display: flex;
+      justify-content: center;
+      gap: clamp(8px, 2.5vw, 22px);
+      flex-wrap: wrap;
+    }
+
+    .coin-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .coin {
+      width: clamp(46px, 11vw, 64px);
+      height: clamp(46px, 11vw, 64px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5d78e, #b88936 70%, #785519 100%);
+      border: 3px solid #634411;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.6), inset 0 0 6px rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.35s ease;
+    }
+
+    .coin::after {
+      content: '';
+      width: 34%;
+      height: 34%;
+      background: #231a12;
+      border: 2px solid #785519;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .coin.shaking { animation: shakeCoin 0.14s infinite alternate; }
+    @keyframes shakeCoin {
+      0% { transform: translate(-3px, -4px) rotate(-12deg); }
+      100% { transform: translate(3px, 4px) rotate(12deg); }
+    }
+
+    .coin-label {
+      color: #f3e9d2;
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+
+    .circles-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: rgba(26, 42, 58, 0.08);
+      border: 1px dashed var(--border-ink);
+      border-radius: 4px;
+    }
+
+    .circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid #1a1510;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .circle-btn:hover { transform: scale(1.12); }
+    .circle-btn.yang { background: #1a1510; }
+    .circle-btn.yin { background: #f8f2e4; }
+
+    .result-card {
+      background: #fbf6eb;
+      border: 2.5px solid var(--ink-indigo);
+      box-shadow: 6px 6px 0px rgba(26, 42, 58, 0.25);
+      padding: 24px;
+      border-radius: 4px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .result-card { grid-template-columns: 1fr; }
+    }
+
+    .result-circles-display {
+      font-size: 1.75rem;
+      letter-spacing: 6px;
+      color: #1a1510;
+      margin-bottom: 6px;
+    }
+
+    .result-hex-title {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--accent-crimson);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .result-text {
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: var(--ink-sepia);
+      margin-bottom: 18px;
+    }
+
+    .hexagram-lines-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-ink);
+      padding: 14px 18px;
+      border-radius: 4px;
+      min-width: 140px;
+    }
+
+    .hex-line {
+      width: 96px;
+      height: 10px;
+      margin: 4px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .hex-line.yang-line::before {
+      content: '';
+      width: 100%;
+      height: 100%;
+      background: var(--ink-indigo);
+    }
+    .hex-line.yin-line::before, .hex-line.yin-line::after {
+      content: '';
+      width: 42%;
+      height: 100%;
+      background: var(--ink-indigo);
+    }
+
+    .deep-reflection {
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(26, 42, 58, 0.06);
+      border-left: 4px solid var(--ink-indigo);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      display: none;
+    }
+    .deep-reflection.visible { display: block; }
+
+    .facsimile-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--border-ink);
+    }
+
+    .search-box {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-ink);
+      background: #fbf6eb;
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+      min-width: 240px;
+      border-radius: 3px;
+    }
+
+    .page-header-banner {
+      background: var(--ink-indigo);
+      color: var(--ink-gold);
+      text-align: center;
+      padding: 12px;
+      margin: 22px 0 12px;
+      font-style: italic;
+      font-size: 1rem;
+      border-radius: 3px;
+    }
+
+    .grid-4x4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 2px solid var(--border-ink);
+      border-left: 2px solid var(--border-ink);
+      background: #efe3c8;
+    }
+
+    @media (max-width: 860px) { .grid-4x4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .grid-4x4 { grid-template-columns: 1fr; } }
+
+    .grid-cell {
+      border-right: 2px solid var(--border-ink);
+      border-bottom: 2px solid var(--border-ink);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .grid-cell:hover { background: #fbf4e4; }
+    .grid-cell.highlighted { background: #fff3d1; box-shadow: inset 0 0 0 2px var(--accent-crimson); }
+    .grid-cell .cell-circles { font-size: 1.15rem; letter-spacing: 3px; text-align: center; color: #1a1510; }
+    .grid-cell .cell-hex { font-family: 'Trebuchet MS', sans-serif; font-size: 0.72rem; font-weight: bold; color: var(--accent-crimson); text-align: center; }
+    .grid-cell .cell-body { font-size: 0.84rem; line-height: 1.42; color: var(--ink-sepia); }
+
+    .instructions-list { margin: 14px 0 24px 22px; line-height: 1.65; }
+    .instructions-list li { margin-bottom: 8px; }
+
+    .journal-entry {
+      background: #fbf6eb;
+      border: 1.5px solid var(--border-ink);
+      padding: 14px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+    .journal-meta {
+      font-family: 'Trebuchet MS', sans-serif;
+      font-size: 0.8rem;
+      color: var(--ink-indigo);
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="vintage-banner">
+      <div class="kicker">Cómo Leer su Destino / 1</div>
+      <h1>El Oráculo Chino</h1>
+      <p class="subtitle">Seis monedas que al lanzarlas y colocarlas en una mesa, le dicen cómo es usted</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="active" onclick="switchTab('ritual', this)">1. Mesa Ritual (6 Monedas)</button>
+      <button onclick="switchTab('facsimile', this)">2. Facsímil de las 4 Páginas</button>
+      <button onclick="switchTab('journal', this)">3. Instrucciones y Diario</button>
+    </nav>
+
+    <section id="tab-ritual" class="tab-panel active">
+      <div class="ritual-box">
+        <div class="question-input-group">
+          <label for="user-question">Paso 2 — Cierre los ojos, concéntrese y formule su pregunta (opcional):</label>
+          <input type="text" id="user-question" placeholder="Ej. ¿Qué actitud debo tomar ante mi próximo proyecto o decisión?" />
+        </div>
+
+        <div class="controls-row">
+          <button class="btn-primary" id="btn-cast" onclick="castCoins()">Agitar y Lanzar las 6 Monedas</button>
+          <button class="btn-secondary" onclick="invertCoins()">Invertir Cara / Cruz</button>
+        </div>
+
+        <div class="coins-table-surface">
+          <div class="coins-hint">Las monedas se colocan de derecha a izquierda (Paso 3) y se leen de izquierda a derecha (Paso 4). Toque cualquier moneda o círculo para ajustar su tirada física:</div>
+          <div class="coins-row" id="coins-row"></div>
+        </div>
+
+        <div class="circles-bar">
+          <span style="font-size:0.85rem; font-weight:bold; color:var(--ink-indigo);">Lectura Izq ➔ Der:</span>
+          <div id="circles-selector" style="display:flex; gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="result-card" id="result-card">
+        <div>
+          <div class="result-circles-display" id="res-circles">● ○ ● ● ● ○</div>
+          <div class="result-hex-title" id="res-hex-title">Hexagrama 49 — Ko (La Revolución) • Página 1</div>
+          <p class="result-text" id="res-text">Cualquier cosa que desee hacer le saldrá bien, siempre que utilice métodos flexibles. Sus planes recibirán la ayuda de alguien importante. Si se le ocurre algo raro, ¡hágalo! Le saldrá bien.</p>
+
+          <div class="controls-row" style="justify-content:flex-start; margin-bottom:0;">
+            <button class="btn-secondary" onclick="speakOracle()">Escuchar Voz</button>
+            <button class="btn-secondary" onclick="toggleDeepReflection()">Profundizar en la Respuesta</button>
+            <button class="btn-secondary" onclick="saveToJournal()">Guardar en mi Diario</button>
+          </div>
+
+          <div class="deep-reflection" id="deep-reflection"></div>
+        </div>
+
+        <div class="hexagram-lines-box">
+          <div style="font-size:0.75rem; font-weight:bold; margin-bottom:8px; color:var(--ink-indigo); text-transform:uppercase;">Líneas 6 ➔ 1</div>
+          <div id="hex-lines-visual"></div>
+          <div id="trigrams-label" style="font-size:0.76rem; text-align:center; margin-top:10px; color:var(--ink-sepia);"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-facsimile" class="tab-panel">
+      <div class="facsimile-toolbar">
+        <div>
+          <button class="btn-secondary" id="btn-toggle-edition" onclick="toggleEdition()">Modo: Edición Restaurada (64 Únicos)</button>
+        </div>
+        <input type="text" class="search-box" id="facsimile-search" placeholder="Buscar palabra, hexagrama o ●○..." oninput="renderFacsimile()" />
+      </div>
+      <div id="facsimile-container"></div>
+    </section>
+
+    <section id="tab-journal" class="tab-panel">
+      <div class="ritual-box">
+        <h2 style="color:var(--ink-indigo); margin-bottom:10px;">Acerca del Oráculo Chino (I Ching)</h2>
+        <p style="line-height:1.65; margin-bottom:16px;">
+          La mayoría de los adivinos orientales basan sus predicciones en un sistema filosófico y religioso, reconocido desde hace muchos siglos como el más certero para desentrañar los misterios del futuro. Es el oráculo chino conocido con el nombre de <strong>I CHING</strong>. Aunque es muy complejo y se necesitan años de estudio para interpretarlo, últimamente se ha desarrollado una versión cuyo fin es servir de guía para enfrentar los problemas de la vida diaria. Esa versión es la que ofrecemos aquí. Es muy fácil de consultar por usted mismo, para ahorrarse ansiedades, confusiones y dudas, aprovechando la sabiduría oriental para leer el porvenir.
+        </p>
+        <h3 style="color:var(--accent-crimson); margin-bottom:8px;">LO QUE TIENE QUE HACER</h3>
+        <ol class="instructions-list">
+          <li>Tome seis monedas del mismo valor. Póngalas en sus manos. Cierre las manos y agite las monedas.</li>
+          <li>Mientras agita las monedas, cierre los ojos y pregunte lo que desee.</li>
+          <li>Después, colóquelas en fila sobre una mesa, tomándolas de la palma de la mano, una a una, cuidando colocarlas de derecha a izquierda.</li>
+          <li>Cuando tenga las seis monedas en fila sobre la mesa, obsérvelas de <strong>IZQUIERDA a DERECHA</strong> y fíjese cómo quedaron, si cara o cruz (sello) hacia arriba.</li>
+          <li>Tome ahora papel y lápiz y, siempre de izquierda a derecha, haga en fila un círculo negro (●) por cada moneda que cayó cara y un círculo blanco (○), por cada una que cayó cruz (sello).</li>
+          <li>Busque en los cuadros que aparecen en estas páginas, el que tiene los círculos blancos y negros en fila en el mismo orden, de izquierda a derecha, que los que usted dibujó en el papel.</li>
+          <li>Lea dentro de ese cuadro la respuesta. Tenga en mente que, aunque a veces, puede parecer que no responde a su pregunta, lo que aparece en este oráculo es, por lo regular, algo que da la clave de su futuro.</li>
+        </ol>
+        <p style="font-style:italic; color:var(--ink-indigo); font-weight:bold;">
+          «Lo aconsejable es consultar el oráculo una vez cada cuatro semanas o siempre que se presente algo relacionado con su futuro.»
+        </p>
+      </div>
+
+      <h3 style="color:var(--ink-indigo); margin-bottom:12px;">Mi Diario Personal de Consultas</h3>
+      <div id="journal-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const PAGE_HEADERS = [
+      "El Oriente descubrió este sistema asombroso que ayuda a descubrir lo que nos depara el futuro",
+      "Lo mejor de este oráculo de las monedas es que uno mismo puede hacerse las preguntas y obtener las respuestas correctas",
+      "Cuestiones de dinero, problemas de amor, asuntos familiares o de trabajo, todos pueden ser consultados en este oráculo creado en el Oriente",
+      "Lo aconsejable es consultar el oráculo una vez cada cuatro semanas o siempre que se presente algo relacionado con su futuro"
+    ];
+
+    const TRIGRAMS = {
+      "111": { name: "Ch'ien (Cielo)", quality: "creatividad, firmeza e iniciativa" },
+      "000": { name: "K'un (Tierra)", quality: "receptividad, paciencia y sostén" },
+      "100": { name: "Chen (Trueno)", quality: "impulso súbito, despertar y movimiento" },
+      "010": { name: "K'an (Agua)", quality: "profundidad, cautela ante el peligro y fluidez" },
+      "001": { name: "Ken (Montaña)", quality: "quietud, introspección y límites claros" },
+      "011": { name: "Sun (Viento)", quality: "penetración suave, flexibilidad y adaptación" },
+      "101": { name: "Li (Fuego)", quality: "claridad, discernimiento y lucidez" },
+      "110": { name: "Tui (Lago)", quality: "alegría, intercambio y apertura comunicativa" }
+    };
+
+    const ORACLE_DATA = [
+      // PÁGINA 1
+      { page: 1, code: "101110", origCode: "101110", hex: 49, name: "Ko (La Revolución)", text: "Cualquier cosa que desee hacer le saldrá bien, siempre que utilice métodos flexibles. Sus planes recibirán la ayuda de alguien importante. Si se le ocurre algo raro, ¡hágalo! Le saldrá bien." },
+      { page: 1, code: "000111", origCode: "000111", hex: 12, name: "P'i (El Estancamiento)", text: "Oriéntese en una nueva dirección. Las cosas nuevas harán desaparecer su aburrimiento. El péndulo de la vida se mueve y lo que parecía un fracaso se convierte en un éxito completo." },
+      { page: 1, code: "111000", origCode: "111000", hex: 11, name: "T'ai (La Paz)", text: "Tiene que adoptar muchas precauciones si desea evitar confusiones y enredos. Deje que un amigo se ocupe de las cosas más urgentes y posponga las otras, hasta que pasen las influencias turbulentas, ahora presentes." },
+      { page: 1, code: "000110", origCode: "000110", hex: 45, name: "Ts'ui (La Reunión)", text: "Sus mayores ambiciones pueden realizarse, pero esté preparado para conformarse con un poco menos. Tendrá grandes oportunidades, pero no eche a perder la más grande de su vida, discutiendo pequeños detalles." },
+      { page: 1, code: "111101", origCode: "111101", hex: 14, name: "Ta Yu (La Posesión de lo Grande)", text: "Avance con plena confianza en cualquier cosa que esté planeando. Quizá reciba ayuda de quien menos lo espera. Su deseo debe hacerse realidad. Una advertencia: no mezcle los negocios con el amor." },
+      { page: 1, code: "001110", origCode: "001110", hex: 31, name: "Hsien (El Influjo)", text: "Sus razones son excelentes, pero sus acciones han sido mal interpretadas. Discutir no aclarará nada. Siga adelante con sus planes, pero hágalo con la debida precaución hasta que se aclare la verdad." },
+      { page: 1, code: "110110", origCode: "110110", hex: 58, name: "Tui (Lo Sereno, El Lago)", text: "Podría parecer que sus asuntos van bien, pero si abandona su cautela, está expuesto a perderlo todo. Estudie muy bien cualquier proposición que esté considerando y evite echar a perder sus oportunidades con un enfoque frívolo." },
+      { page: 1, code: "001001", origCode: "001001", hex: 52, name: "Ken (El Aquietamiento)", text: "Actúe inmediatamente. Cualquier clase de actividad se verá coronada con el éxito. Los mejores resultados se obtendrán en actividades creativas, financieras y sociales. Pero será necesario que, si puede, suspenda un viaje." },
+      { page: 1, code: "110001", origCode: "110001", hex: 41, name: "Sun (La Merma)", text: "Puede que existan problemas, posiblemente debidos a un romance. El dinero será escaso. Esta es una época de espera, así que no se impaciente. Las circunstancias cambiarán a su favor, pero, por ahora, debe saber esperar." },
+      { page: 1, code: "000101", origCode: "000101", hex: 35, name: "Chin (El Progreso)", text: "Si no está seguro en quien confiar, observe con cuidado. Tómese su tiempo. Todo se aclarará si puede posponer la decisión. Ganará dinero, pero puede perderlo con la rapidez con que lo obtiene." },
+      { page: 1, code: "101101", origCode: "101101", hex: 30, name: "Li (Lo Adherente, El Fuego)", text: "Usted ha hablado demasiado. Lo que se necesita es acción, pero no sea muy impetuoso. Piense bien antes de hacer cualquier movimiento. Un familiar se inmiscuirá en una amistad importante. Advertencia: conserve la mayor cantidad de dinero en efectivo que le sea posible." },
+      { page: 1, code: "001101", origCode: "001101", hex: 56, name: "Lü (El Andariego)", text: "Algo poco usual está a punto de suceder. El resultado, aunque está más allá de su control, le será ventajoso. Observe a sus amigos cuidadosamente. Entre ellos descubrirá a un o una rival intrigando contra usted." },
+      { page: 1, code: "111110", origCode: "111110", hex: 43, name: "Kuai (La Resolución)", text: "Evite cualquier movimiento provocado por impulsos o falta de tacto al hablar. No imponga sus ideas por la fuerza. Actúe con firmeza, pero con suma diplomacia en sus negocios. Si tiene un plan secreto, éste no es el momento de revelarlo." },
+      { page: 1, code: "011110", origCode: "011110", hex: 28, name: "Ta Kuo (La Preponderancia de lo Grande)", text: "En este momento no puede depender de su propia opinión. Escuche a otros y sea receptivo a un mensaje que necesita para ayudarle a tomar una decisión inteligente. Debe esperar problemas monetarios temporales." },
+      { page: 1, code: "111010", origCode: "111010", hex: 5, name: "Hsü (La Espera)", text: "No se lance a nada. Sus acciones tienen un efecto profundo en otras personas, por lo que debe tener cuidado muy especial en no actuar apresuradamente. La cooperación de esas personas suavizará la presión que existe en sus actividades junto a ellas." },
+      { page: 1, code: "010111", origCode: "010111", hex: 6, name: "Sung (El Conflicto)", text: "Mantenga la calma. Aunque hay cantidad de riesgos a la vista, usted saldrá triunfante si puede domar el pánico y dejar que las cosas se desarrollen por su propio peso. No pierda las esperanzas." },
+
+      // PÁGINA 2
+      { page: 2, code: "111001", origCode: "101101", hex: 26, name: "Ta Ch'u (La Fuerza Domesticadora de lo Grande)", text: "Encontrará alguna manera de salirse de sus problemas si no se apresura demasiado. Evite las discusiones, sobre todo con aquellos que tienen autoridad. Pueden atrasar todos sus planes." },
+      { page: 2, code: "011101", origCode: "011101", hex: 50, name: "Ting (El Caldero)", text: "Puede parecerle que las cosas no han de mejorar nunca. Es posible que deba superar preocupaciones y problemas. Pero todo trabaja a su favor. Recibirá ayuda de quien no esperaba en el último momento y resolverá su problema." },
+      { page: 2, code: "100011", origCode: "100011", hex: 42, name: "I (El Aumento)", text: "Aunque no lo crea, el desinterés es una buena inversión que le pagará dividendos en el futuro. Puede perder al principio, pero al final triunfará. Aprenda a ceder con elegancia y verá los logros." },
+      { page: 2, code: "000011", origCode: "000011", hex: 20, name: "Kuan (La Contemplación)", text: "Sucederán dos cosas importantes que darán un aspecto completamente distinto a la situación actual. Las interrogaciones que plantearán sólo podrán ser resueltas por alguien que ve las cosas desde un plano diferente." },
+      { page: 2, code: "111111", origCode: "111111", hex: 1, name: "Ch'ien (Lo Creativo, El Cielo)", text: "Tiene que reprimir su impulso aventurero. Está mal encaminado en la búsqueda de emociones excitantes. Alguien que le parece inferior tiene otra personalidad que usted debe explorar." },
+      { page: 2, code: "011111", origCode: "011111", hex: 44, name: "Kou (El Ir al Encuentro)", text: "Están al producirse noticias desagradables y no hay nada que usted pueda hacer, salvo consolidar todas las cosas que le son importantes. Lo mejor será adoptar una actitud filosófica ante las mismas." },
+      { page: 2, code: "100101", origCode: "100101", hex: 21, name: "Shih Ho (La Mordedura Tajante)", text: "Investigue a fondo antes de actuar. No se deje persuadir inocentemente. La tensión puede producir disgustos, pero sea el primero en hacer las paces. Tiene que estar seguro de sus aliados." },
+      { page: 2, code: "000100", origCode: "000100", hex: 16, name: "Yü (El Entusiasmo)", text: "Le falta alguna información vital. Y aunque lo están presionando para que tome una decisión, debe resistir con firmeza hasta que conozca todos los detalles. La revelación final traerá un alivio enorme." },
+      { page: 2, code: "110000", origCode: "110001", hex: 19, name: "Lin (El Acercamiento)", text: "Todas las decisiones positivas resultarán beneficiosas. Sea audaz y saque el mayor partido posible de las buenas influencias. El romance, el trabajo, los planes de viajes, todos, tendrán éxito, gracias a un paso intrépido. Cualquier cosa que haga será aplaudida." },
+      { page: 2, code: "010000", origCode: "010000", hex: 7, name: "Shih (El Ejército)", text: "En tres meses, todo será diferente. Suprima el impulso de quejarse. Admita que no sabe cómo manejar la situación presente y déle tiempo al tiempo para que se resuelva." },
+      { page: 2, code: "100000", origCode: "100000", hex: 24, name: "Fu (El Retorno)", text: "La franqueza puede traerle problemas, pero disfrazar los hechos es también peligroso. Exija la verdad y no deje que las amenazas ni los intentos de obtener su apoyo afecten su opinión." },
+      { page: 2, code: "000001", origCode: "000001", hex: 23, name: "Po (La Desintegración)", text: "Respete lo que está probado, es familiar y básicamente realista. Los proyectos grandiosos son muy atractivos ¿pero cuántos de ellos resultan? No deje que la desesperación momentánea haga peligrar algo que es muy valioso." },
+      { page: 2, code: "100010", origCode: "100010", hex: 3, name: "Chun (La Dificultad Inicial)", text: "Usted ha puesto sus ambiciones muy altas. Considere la posibilidad de reducirlas. De todas maneras obtendrá lo que desea a su tiempo. Mientras tanto, recuerde que otras personas también tienen necesidades y deseos." },
+      { page: 2, code: "000010", origCode: "000010", hex: 8, name: "Pi (La Solidaridad)", text: "Necesitará toda su energía para defenderse contra una serie de circunstancias que multiplicarán sus dificultades presentes. Pero no se deje abatir. Pasar por esa prueba de fuego le hará respetarse a sí mismo más que nunca." },
+      { page: 2, code: "111100", origCode: "111100", hex: 34, name: "Ta Chuang (El Poder de lo Grande)", text: "Necesita hacer una pausa y pensar cuidadosamente. La dificultad consiste en que puede ganar, perdiendo y en que puede perder, ganando. Si todo se produce como usted desea, las consecuencias le pueden ser, tal vez, adversas." },
+      { page: 2, code: "011100", origCode: "011100", hex: 32, name: "Heng (La Duración)", text: "Cualquier cosa que haga, saldrá bien. Su suerte es inmejorable. Está al producirse una sorpresa agradable. Mire al futuro y con entera confianza." },
+
+      // PÁGINA 3
+      { page: 3, code: "101100", origCode: "101100", hex: 55, name: "Feng (La Plenitud)", text: "Confíe en su propio juicio. Cualquier cosa que decida hacer, debe hacerla solo. Ignore consejos bien intencionados y todas las tentaciones. La mala suerte destruirá un lazo emocional." },
+      { page: 3, code: "001111", origCode: "001111", hex: 33, name: "Tun (La Retirada)", text: "Cautela, modestia y discreción son de suma importancia. Una palabra en un lugar indebido puede echar a perder radicalmente todo. Hasta producir disputas. Usted no puede permitirse el lujo de tener enemigos." },
+      { page: 3, code: "110100", origCode: "110100", hex: 54, name: "Kuei Mei (La Doncella que se Casa)", text: "Usted está tomando muy seriamente una situación trivial. Le hace falta alguna distracción frívola para ayudarle a ver las cosas básicas en su verdadera perspectiva." },
+      { page: 3, code: "010100", origCode: "010100", hex: 40, name: "Hsieh (La Liberación)", text: "Espere tranquilamente. Cualquier nuevo movimiento de su parte puede desencadenar complicaciones. Tendrá que sobrevivir a las amenazas de una persona del sexo opuesto, antes que la paz y el orden vuelvan a su vida." },
+      { page: 3, code: "101000", origCode: "101000", hex: 36, name: "Ming I (El Oscurecimiento de la Luz)", text: "Usted va a tener que luchar. Convertir la oportunidad en éxito significa luchar sin desmayos. El encuentro con alguien a quien usted quiso una vez, traerá cambios. Invierta ahora para obtener beneficios más tarde." },
+      { page: 3, code: "001100", origCode: "001100", hex: 62, name: "Hsiao Kuo (La Preponderancia de lo Pequeño)", text: "La suerte ha llegado. Triunfará en todo, ya sea en el amor o en los negocios. Deje a un lado sus costumbres frugales y váyase de compras." },
+      { page: 3, code: "110010", origCode: "110000", hex: 60, name: "Chieh (La Restricción)", text: "Usted es el único responsable de su dilema actual. Necesita ayuda y un amigo le explicará el problema fundamental, permitiéndole ver bajo nuevo aspecto a una de las personas complicadas." },
+      { page: 3, code: "011000", origCode: "011000", hex: 46, name: "Sheng (El Empujar Hacia Arriba)", text: "Debe tener absoluta confianza en la capacidad y en la buena voluntad de la gente. Un comentario descuidado o una pregunta cargada de sospechas, puede hacer daño. Pero con tacto y confianza puede estar seguro del éxito." },
+      { page: 3, code: "101111", origCode: "101111", hex: 13, name: "T'ung Jen (La Comunidad con los Hombres)", text: "Tiene que actuar agresivamente. Esta vez usted es el que manda y debe tomar una decisión, cuidando no herir a otros cercanos a usted. Si le piden ayuda, dela de una manera generosa." },
+      { page: 3, code: "011010", origCode: "010111", hex: 48, name: "Ching (El Pozo de Agua)", text: "Una decisión equivocada ahora, le crearía muchos problemas. Trácese cuidadosamente un rumbo entre la ambición y la prudencia. Este es un momento en que debe ejercitar mucha cautela, tanto con la gente como con el dinero." },
+      { page: 3, code: "110111", origCode: "110111", hex: 10, name: "Lü (El Porte)", text: "Tenga paciencia. El tiempo cambiará las cosas y la atmósfera depresiva que ahora se le oponen. Observación: Su sentido del ahorro puede ser interpretado como tacañería por sus amigos." },
+      { page: 3, code: "011011", origCode: "011011", hex: 57, name: "Sun (Lo Suave, El Viento)", text: "Tome las cosas con calma. La situación no va a cambiar de la noche a la mañana. Muestre alguna astucia en sus tácticas y bordee el problema que le preocupa en vez de partirle de frente. Y, sobre todo, manténgase tranquilo." },
+      { page: 3, code: "100111", origCode: "100111", hex: 25, name: "Wu Wang (La Inocencia)", text: "Problemas, conflictos, oposición. Este no es el momento de actuar. Cualquier cosa que intente hacer tendrá la oposición de alguien. Espere un poco hasta que la situación se suavice bastante." },
+      { page: 3, code: "000000", origCode: "000100", hex: 2, name: "K'un (Lo Receptivo, La Tierra)", text: "Usted está al borde de un estallido. Analice larga y serenamente una amistad íntima y esté alerta contra alguien que quiere crearle problemas. Lo que podría ser agradable, se torna agrio." },
+      { page: 3, code: "010110", origCode: "010110", hex: 47, name: "K'un (La Desazón, El Agotamiento)", text: "No mire hacia el pasado ni hacia el futuro. Concéntrese con toda su fuerza en el presente. Deje de preocuparse y de protestar por cosas sin importancia y use su poderío en ayudar a otros. Las ganancias en dinero serán sustanciales." },
+      { page: 3, code: "100110", origCode: "101110", hex: 17, name: "Sui (El Seguimiento)", text: "Usted es lo suficientemente inteligente para darse cuenta de las sutilezas de la situación, así que no busque consejo de amigos o familiares. Ellos podrían echarlo todo a perder. Necesita mucho tacto para comunicarse con una persona de otra generación." },
+
+      // PÁGINA 4
+      { page: 4, code: "100100", origCode: "100100", hex: 51, name: "Chen (Lo Suscitativo, El Trueno)", text: "Un factor invisible, ajeno a su voluntad, se interpone entre usted y el éxito. Proceda con paciencia y no deje que el halago le aparte de su camino. Por cada dos pasos hacia adelante, habrá uno hacia atrás." },
+      { page: 4, code: "001010", origCode: "000100", hex: 39, name: "Chien (El Impedimento)", text: "Las dificultades se producen porque la gente tiene una impresión totalmente equivocada de usted. La confusión surge porque usted no es sincero. Muestre a los demás que no es tan orgulloso como creen." },
+      { page: 4, code: "110101", origCode: "110000", hex: 38, name: "K'uei (El Antagonismo)", text: "Frustración tras frustración le esperan ahora. Lo mejor será esperar antes de tomar grandes decisiones, porque todo indica que su suerte debe cambiar pronto. Tenga cuidado con las disputas." },
+      { page: 4, code: "010101", origCode: "010000", hex: 64, name: "Wei Chi (Antes de la Consumación)", text: "Algo bueno está al suceder: aumento de sueldo, mejor trabajo, una nueva amistad. Pero mire a su alrededor, porque va a necesitar ayuda de gente mayor y más inteligente." },
+      { page: 4, code: "101001", origCode: "100000", hex: 22, name: "Pi (La Gracia)", text: "Usted no puede lograr satisfacción, a causa de la interferencia de otras personas. Envidian su talento y por eso están resentidos. No puede confiar ya en su más constante colaborador para satisfacer sus necesidades." },
+      { page: 4, code: "010010", origCode: "000000", hex: 29, name: "K'an (Lo Abismal, El Agua)", text: "No flaquee ahora. Sus problemas habrán pasado dentro de dos meses y obtendrá los beneficios de su trabajo duro y continuado. Pero no deje que sus esfuerzos le ocupen hasta el punto de descuidar las necesidades de los otros que le rodean." },
+      { page: 4, code: "110011", origCode: "111111", hex: 61, name: "Chung Fu (La Verdad Interior)", text: "Esta es una época de verdadera buena suerte para usted. Todo le saldrá bien. Las posibilidades de un romance son especialmente buenas. Advertencia: demasiada suerte pueden hacerle perezoso o descuidado con los demás." },
+      { page: 4, code: "010011", origCode: "011111", hex: 59, name: "Huan (La Disolución)", text: "Ha llegado el momento de hacer un cambio y los cambios serán a su favor, siempre y cuando usted no sea obstinado. Trabajo duro y una apariencia humilde le traerán sin duda, lo que usted desea." },
+      { page: 4, code: "101011", origCode: "100111", hex: 37, name: "Chia Jen (El Clan)", text: "Ahorre sus energías. Use su cabeza. La ira, la impaciencia y una decisión apresurada, aunque comprensible, no le harán bien. Analice su problema cuidadosamente y la felicidad volverá más pronto de lo que supone." },
+      { page: 4, code: "001000", origCode: "000111", hex: 15, name: "Ch'ien (La Modestia)", text: "Todo lo que usted toca, sale bien. La gente simpatiza con usted. Ahora puede concentrarse. No malgaste este período de buena suerte. Ponga en acción sus planes de nuevas actividades y compromisos." },
+      { page: 4, code: "111011", origCode: "111100", hex: 9, name: "Hsiao Ch'u (La Fuerza Domesticadora de lo Pequeño)", text: "Esta es una época de suma cautela. Los cálculos sobre dinero pueden malograrse. La codicia puede producir pérdidas. Necesitará depender de otros, pero enfoque los planes y proposiciones con cierta sospecha." },
+      { page: 4, code: "011001", origCode: "011100", hex: 18, name: "Ku (El Trabajo en lo Echado a Perder)", text: "Las cosas lucen bien, pero aun así tendrá que superar algunos obstáculos. Triunfará en el amor o en los negocios, siempre y cuando su motivo no sea la codicia y su atractivo personal no despierte oposición en otras personas." },
+      { page: 4, code: "101010", origCode: "110000", hex: 63, name: "Chi Chi (Después de la Consumación)", text: "Busque el consejo de alguna persona mayor. Usted necesita apoyo para poder superar las tentaciones que le pondrán en su camino. No ceda ni trate de llegar a un compromiso." },
+      { page: 4, code: "010001", origCode: "010001", hex: 4, name: "Meng (La Necedad Juvenil)", text: "Si puede evitar ser impaciente, es casi seguro que disfrutará de grandes cosas. Un problema muy difícil puede resolverse de la noche a la mañana. No se apresure en hablar. Lo echaría todo a perder." },
+      { page: 4, code: "100001", origCode: "100001", hex: 27, name: "I (Las Comisuras de la Boca)", text: "El futuro es brillante, a pesar de las dificultades presentes. Usted puede esperar un lento pero constante mejoramiento en todas las esferas de su vida. Su energía renovada y su buen estado de salud le harán sentirse muy bien de espíritu, y lleno de ánimo." },
+      { page: 4, code: "001011", origCode: "000001", hex: 53, name: "Chien (La Evolución)", text: "Las malas influencias del pasado van desapareciendo y puede esperar tendencias más positivas en el futuro. Pero se presentarán sacrificios. Parte del costo de ese porvenir mejor, será la pérdida de un viejo y querido amigo." }
+    ];
+
+    let currentBits = [1, 0, 1, 1, 1, 0];
+    let restoredEdition = true;
+    let journalEntries = JSON.parse(localStorage.getItem('oraculo_chino_journal') || '[]');
+
+    function playCoinClink(delay = 0) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(2200 + Math.random() * 600, ctx.currentTime + delay);
+        osc.frequency.exponentialRampToValueAtTime(900, ctx.currentTime + delay + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.15);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + 0.16);
+      } catch (e) {}
+    }
+
+    function bitsToCircles(code) {
+      return code.split('').map(b => b === '1' ? '●' : '○').join(' ');
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+      if (tabId === 'facsimile') renderFacsimile();
+      if (tabId === 'journal') renderJournal();
+    }
+
+    function renderCoinsAndCircles() {
+      const coinsRow = document.getElementById('coins-row');
+      const circlesSel = document.getElementById('circles-selector');
+      coinsRow.innerHTML = '';
+      circlesSel.innerHTML = '';
+
+      currentBits.forEach((bit, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'coin-slot';
+        slot.onclick = () => toggleBit(idx);
+        slot.innerHTML = `
+          <div class="coin" id="coin-${idx}"></div>
+          <div class="coin-label">${bit === 1 ? 'CARA (●)' : 'CRUZ (○)'}</div>
+          <div style="font-size:0.68rem; color:#9e8b6c;">Pos. ${idx + 1}</div>
+        `;
+        coinsRow.appendChild(slot);
+
+        const cBtn = document.createElement('button');
+        cBtn.className = 'circle-btn ' + (bit === 1 ? 'yang' : 'yin');
+        cBtn.title = `Posición ${idx + 1}: ${bit === 1 ? 'Círculo Negro (Cara)' : 'Círculo Blanco (Cruz)'}`;
+        cBtn.onclick = () => toggleBit(idx);
+        circlesSel.appendChild(cBtn);
+      });
+
+      updateResultCard();
+    }
+
+    function toggleBit(idx) {
+      currentBits[idx] = currentBits[idx] === 1 ? 0 : 1;
+      playCoinClink(0);
+      renderCoinsAndCircles();
+    }
+
+    function invertCoins() {
+      currentBits = currentBits.map(b => b === 1 ? 0 : 1);
+      playCoinClink(0);
+      renderCoinsAndCircles();
+    }
+
+    function castCoins() {
+      const btn = document.getElementById('btn-cast');
+      btn.disabled = true;
+      document.querySelectorAll('.coin').forEach(c => c.classList.add('shaking'));
+
+      for (let i = 0; i < 6; i++) {
+        playCoinClink((5 - i) * 0.11);
+      }
+
+      setTimeout(() => {
+        currentBits = Array.from({ length: 6 }, () => Math.random() >= 0.5 ? 1 : 0);
+        renderCoinsAndCircles();
+        btn.disabled = false;
+      }, 720);
+    }
+
+    function updateResultCard() {
+      const code = currentBits.join('');
+      const entry = ORACLE_DATA.find(item => item.code === code) || ORACLE_DATA[0];
+
+      document.getElementById('res-circles').textContent = bitsToCircles(code);
+      document.getElementById('res-hex-title').textContent = `Hexagrama ${entry.hex} — ${entry.name} • Página ${entry.page}`;
+      document.getElementById('res-text').textContent = entry.text;
+
+      const linesBox = document.getElementById('hex-lines-visual');
+      linesBox.innerHTML = '';
+      for (let i = 5; i >= 0; i--) {
+        const line = document.createElement('div');
+        line.className = 'hex-line ' + (currentBits[i] === 1 ? 'yang-line' : 'yin-line');
+        linesBox.appendChild(line);
+      }
+
+      const lower = TRIGRAMS[code.slice(0, 3)];
+      const upper = TRIGRAMS[code.slice(3, 6)];
+      document.getElementById('trigrams-label').innerHTML = `<strong>Arriba:</strong> ${upper.name}<br><strong>Abajo:</strong> ${lower.name}`;
+
+      const deepBox = document.getElementById('deep-reflection');
+      if (deepBox.classList.contains('visible')) {
+        generateDeepReflection(entry, lower, upper);
+      }
+    }
+
+    function toggleDeepReflection() {
+      const deepBox = document.getElementById('deep-reflection');
+      deepBox.classList.toggle('visible');
+      if (deepBox.classList.contains('visible')) {
+        const code = currentBits.join('');
+        const entry = ORACLE_DATA.find(item => item.code === code) || ORACLE_DATA[0];
+        const lower = TRIGRAMS[code.slice(0, 3)];
+        const upper = TRIGRAMS[code.slice(3, 6)];
+        generateDeepReflection(entry, lower, upper);
+      }
+    }
+
+    function generateDeepReflection(entry, lower, upper) {
+      const q = document.getElementById('user-question').value.trim();
+      const yangCount = currentBits.filter(b => b === 1).length;
+      const balance = yangCount > 3
+        ? `Predominio Yang (${yangCount}/6): momento de energía activa que exige canalizarse con lucidez para evitar impulsividad.`
+        : yangCount < 3
+          ? `Predominio Yin (${6 - yangCount}/6): momento de receptividad, observación estratégica y maduración interna.`
+          : `Equilibrio exacto Yin-Yang (3/3): tensión creativa entre acción y espera.`;
+
+      document.getElementById('deep-reflection').innerHTML = `
+        <strong>Lectura Arquetípica y Psicológica (Hexagrama ${entry.hex}):</strong><br>
+        ${q ? `<em>Sobre su consulta: «${q}»</em><br>` : ''}
+        • <strong>Dinámica interna (Trigrama inferior — ${lower.name}):</strong> Su actitud interior se expresa a través de la ${lower.quality}.<br>
+        • <strong>Entorno externo (Trigrama superior — ${upper.name}):</strong> Las circunstancias alrededor se manifiestan mediante ${upper.quality}.<br>
+        • <strong>Polaridad de la tirada:</strong> ${balance}
+      `;
+    }
+
+    function speakOracle() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById('res-hex-title').textContent.split('•')[0];
+      const text = document.getElementById('res-text').textContent;
+      const utter = new SpeechSynthesisUtterance(`${title}. ${text}`);
+      utter.lang = 'es-MX';
+      utter.rate = 0.94;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleEdition() {
+      restoredEdition = !restoredEdition;
+      document.getElementById('btn-toggle-edition').textContent = restoredEdition
+        ? 'Modo: Edición Restaurada (64 Únicos)'
+        : 'Modo: Facsímil Fiel al Impreso Original';
+      renderFacsimile();
+    }
+
+    function renderFacsimile() {
+      const container = document.getElementById('facsimile-container');
+      const query = document.getElementById('facsimile-search').value.toLowerCase().trim();
+      const activeCode = currentBits.join('');
+      container.innerHTML = '';
+
+      for (let p = 1; p <= 4; p++) {
+        const banner = document.createElement('div');
+        banner.className = 'page-header-banner';
+        banner.textContent = `PÁGINA ${p} — «${PAGE_HEADERS[p - 1]}»`;
+        container.appendChild(banner);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid-4x4';
+
+        ORACLE_DATA.filter(item => item.page === p).forEach(item => {
+          const displayCode = restoredEdition ? item.code : item.origCode;
+          const circlesStr = bitsToCircles(displayCode);
+          const match = !query ||
+            item.text.toLowerCase().includes(query) ||
+            item.name.toLowerCase().includes(query) ||
+            String(item.hex).includes(query) ||
+            circlesStr.replace(/\s+/g, '').includes(query.replace(/\s+/g, ''));
+
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell' + (displayCode === activeCode ? ' highlighted' : '');
+          if (!match) cell.style.opacity = '0.25';
+
+          cell.onclick = () => {
+            currentBits = displayCode.split('').map(Number);
+            renderCoinsAndCircles();
+            switchTab('ritual', document.querySelector('nav.tabs button'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+
+          cell.innerHTML = `
+            <div class="cell-circles">${circlesStr}</div>
+            ${restoredEdition ? `<div class="cell-hex">Hexagrama ${item.hex} — ${item.name}</div>` : ''}
+            <div class="cell-body">${item.text}</div>
+          `;
+          grid.appendChild(cell);
+        });
+
+        container.appendChild(grid);
+      }
+    }
+
+    function saveToJournal() {
+      const code = currentBits.join('');
+      const entry = ORACLE_DATA.find(item => item.code === code) || ORACLE_DATA[0];
+      const question = document.getElementById('user-question').value.trim() || 'Consulta general sin pregunta escrita';
+      const now = new Date();
+      const nextDate = new Date(now.getTime() + 28 * 24 * 60 * 60 * 1000);
+
+      journalEntries.unshift({
+        date: now.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' }),
+        nextDate: nextDate.toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' }),
+        question,
+        circles: bitsToCircles(code),
+        hex: `Hexagrama ${entry.hex} — ${entry.name}`,
+        text: entry.text
+      });
+
+      localStorage.setItem('oraculo_chino_journal', JSON.stringify(journalEntries));
+      alert('Consulta guardada en su Diario Personal.');
+    }
+
+    function renderJournal() {
+      const list = document.getElementById('journal-list');
+      if (journalEntries.length === 0) {
+        list.innerHTML = '<p style="font-style:italic; color:#5a4a35;">Aún no ha guardado ninguna consulta. Realice una tirada en la Mesa Ritual y pulse «Guardar en mi Diario».</p>';
+        return;
+      }
+      list.innerHTML = journalEntries.map((j, i) => `
+        <div class="journal-entry">
+          <div class="journal-meta">${j.date} • ${j.circles} (${j.hex}) — Próxima consulta sugerida: ${j.nextDate}</div>
+          <div style="font-weight:bold; margin-bottom:4px;">Pregunta: ${j.question}</div>
+          <div style="font-size:0.95rem; line-height:1.5;">${j.text}</div>
+        </div>
+      `).join('');
+    }
+
+    renderCoinsAndCircles();
+  </script>
+</body>
+</html>
