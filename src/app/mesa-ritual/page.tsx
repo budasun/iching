@@ -16,7 +16,7 @@ export default function MesaRitualPage() {
           className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#d4af37]/55 bg-[#d4af37]/[0.06] px-4 py-1.5 text-sm font-medium tracking-wide text-[#f3e7c2] transition hover:border-[#d4af37] hover:bg-[#d4af37]/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]"
         >
           <span aria-hidden="true">←</span>
-          <span>Volver a las 3 Monedas</span>
+          <span>Volver a las 4 Monedas</span>
         </Link>
       </div>
       <iframe

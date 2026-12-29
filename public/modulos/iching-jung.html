@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Ching y Jung: Sabiduría Ancestral, Psicología Profunda</title>
+  <!-- Tailwind CSS compilado localmente (sin dependencia de CDN; compatible con Firefox) -->
+  <link rel="stylesheet" href="/modulos/iching-jung.css" />
+  <!-- html2pdf.js para exportar tiradas a PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --obsidian: #0A0C10;
+      --jade: #1E5E52;
+    }
+    body {
+      background-color: var(--obsidian);
+      color: #E8E6E1;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(30, 94, 82, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(30, 94, 82, 0.12) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+    .mystic-border {
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(212, 175, 55, 0.08);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5DC89 0%, #D4AF37 50%, #A7821C 100%);
+      color: #F5DC89;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Centrado explícito de ilustraciones/hexagramas en todos los navegadores */
+    #library-detail img,
+    #tab-library img,
+    #tab-oracle img {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #D4AF37 0%, #A8841E 100%);
+      color: #0A0C10;
+      transition: all 0.25s ease;
+    }
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+    .gold-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .jade-btn {
+      background: linear-gradient(135deg, #1E5E52 0%, #143F37 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #F3F0E6;
+      transition: all 0.25s ease;
+    }
+    .jade-btn:hover:not(:disabled) {
+      border-color: #D4AF37;
+      background: linear-gradient(135deg, #257364 0%, #1A5147 100%);
+    }
+
+    /* Animación de monedas */
+    .coin-wrapper {
+      perspective: 700px;
+    }
+    .coin {
+      width: 78px;
+      height: 78px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .coin.flipping {
+      animation: coinFlip 0.85s ease-in-out;
+    }
+    @keyframes coinFlip {
+      0% { transform: rotateY(0deg) translateY(0px) scale(1); }
+      35% { transform: rotateY(540deg) translateY(-28px) scale(1.1); }
+      70% { transform: rotateY(1080deg) translateY(-10px) scale(1.04); }
+      100% { transform: rotateY(1440deg) translateY(0px) scale(1); }
+    }
+    .coin-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #D4AF37;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65), 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    .coin-yang {
+      background: radial-gradient(circle at 35% 30%, #F4DC8B, #B88E24 65%, #6B4F0E 100%);
+      color: #1B1506;
+    }
+    .coin-yin {
+      background: radial-gradient(circle at 35% 30%, #3A7D70, #1E5E52 60%, #0E2F29 100%);
+      color: #F4DC8B;
+      transform: rotateY(180deg);
+    }
+    .coin-square-hole {
+      width: 18px;
+      height: 18px;
+      background-color: #0A0C10;
+      border: 1.5px solid #D4AF37;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.9);
+    }
+
+    @keyframes lineAppear {
+      from { opacity: 0; transform: translateY(10px) scaleX(0.85); }
+      to { opacity: 1; transform: translateY(0) scaleX(1); }
+    }
+    .line-animate {
+      animation: lineAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0C10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C333F;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilos de impresión / respaldo PDF */
+    #pdf-print-sheet {
+      display: none;
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #111827 !important;
+      }
+      header, main, footer, #toast-container {
+        display: none !important;
+      }
+      #pdf-print-sheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FAF7F0 !important;
+        color: #111827 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .pdf-page-break {
+        page-break-before: always;
+        break-before: page;
+      }
+      .pdf-avoid-break {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- Toast de notificaciones (reemplazo elegante de alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Contenedor editorial oculto para exportación PDF / impresión -->
+  <div id="pdf-print-sheet" aria-hidden="true"></div>
+
+  <!-- Encabezado Principal -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-obsidian/85 border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full border border-gold/60 bg-obsidian-card flex items-center justify-center shadow-lg shrink-0">
+            <svg viewBox="0 0 64 64" class="w-8 h-8">
+              <circle cx="32" cy="32" r="29" fill="#0A0C10" stroke="#D4AF37" stroke-width="2"/>
+              <path d="M32 3 A29 29 0 0 1 32 61 A14.5 14.5 0 0 1 32 32 A14.5 14.5 0 0 0 32 3 Z" fill="#D4AF37"/>
+              <circle cx="32" cy="17.5" r="4" fill="#0A0C10"/>
+              <circle cx="32" cy="46.5" r="4" fill="#D4AF37"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wider gold-gradient-text leading-tight">
+              I CHING Y JUNG
+            </h1>
+            <p class="text-[11px] sm:text-xs text-stone-400 tracking-wide">
+              Sabiduría Ancestral, Psicología Profunda &middot; <span class="text-gold/80">Psic. Octavio Torres Ramírez</span>
+            </p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap gap-2" aria-label="Navegación principal">
+          <button data-tab="oracle" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-gold bg-gold/15 text-gold-light cursor-pointer">
+            Oráculo
+          </button>
+          <button data-tab="library" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent text-stone-300 hover:border-gold/40 hover:text-gold-light cursor-pointer">
+            Biblioteca (64)
+          </button>
+          <button data-tab="guide" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent text-stone-300 hover:border-gold/40 hover:text-gold-light cursor-pointer">
+            Guía y Filosofía
+          </button>
+          <button data-tab="journal" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent text-stone-300 hover:border-gold/40 hover:text-gold-light flex items-center gap-1.5 cursor-pointer">
+            Diario <span id="journal-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-jade/60 text-gold-light border border-gold/30">0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== PESTAÑA 1: ORÁCULO INTERACTIVO ==================== -->
+    <section id="tab-oracle" class="tab-panel active">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="mystic-border rounded-2xl bg-obsidian-card/90 p-5 sm:p-7">
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <h2 class="font-serif text-xl sm:text-2xl text-gold-light font-semibold">Método de las Tres Monedas</h2>
+                <p class="text-sm text-stone-400 mt-1">
+                  Formula una pregunta sincera y lanza las monedas 6 veces. El hexagrama se construye <strong class="text-stone-200">de abajo hacia arriba</strong>.
+                </p>
+              </div>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] bg-jade/30 text-emerald-200 border border-jade-light/40">
+                Sincronicidad Activa
+              </span>
+            </div>
+
+            <div class="mb-6">
+              <label for="oracle-question" class="block text-xs uppercase tracking-widest text-gold/80 mb-2 font-medium">
+                Tu Pregunta o Intención (opcional)
+              </label>
+              <textarea
+                id="oracle-question"
+                rows="2"
+                placeholder="Ej. ¿Qué actitud arquetípica necesito cultivar frente a este cambio en mi vida?"
+                class="w-full rounded-xl bg-obsidian border border-gold/25 focus:border-gold focus:ring-1 focus:ring-gold/50 px-4 py-3 text-sm text-stone-100 placeholder-stone-500 outline-none transition"
+              ></textarea>
+            </div>
+
+            <div class="rounded-xl bg-obsidian/90 border border-gold/15 p-5 sm:p-7 flex flex-col items-center justify-center relative overflow-hidden">
+              <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 22px 22px;"></div>
+
+              <div class="text-xs uppercase tracking-[0.2em] text-stone-400 mb-4">
+                Lanzamiento <span id="cast-step-label" class="text-gold font-semibold">0 / 6</span>
+              </div>
+
+              <div class="flex items-center justify-center gap-4 sm:gap-8 my-2 relative z-10">
+                <div class="coin-wrapper flex flex-col items-center gap-2">
+                  <div id="coin-0" class="coin">
+                    <div class="coin-face coin-yang flex-col gap-1">
+                      <div class="coin-square-hole"></div>
+                      <span class="text-[9px] font-bold tracking-wider uppercase">Cara (3)</span>
+                    </div>
+                    <div class="coin-face coin-yin flex-col gap-1">
+                      <div class="coin-square-hole"></div>
+                      <span class="text-[9px] font-bold tracking-wider uppercase">Cruz (2)</span>
+                    </div>
+                  </div>
+                  <span id="coin-label-0" class="text-[11px] text-stone-400">—</span>
+                </div>
+                <div class="coin-wrapper flex flex-col items-center gap-2">
+                  <div id="coin-1" class="coin">
+                    <div class="coin-face coin-yang flex-col gap-1">
+                      <div class="coin-square-hole"></div>
+                      <span class="text-[9px] font-bold tracking-wider uppercase">Cara (3)</span>
+                    </div>
+                    <div class="coin-face coin-yin flex-col gap-1">
+                      <div class="coin-square-hole"></div>
+                      <span class="text-[9px] font-bold tracking-wider uppercase">Cruz (2)</span>
+                    </div>
+                  </div>
+                  <span id="coin-label-1" class="text-[11px] text-stone-400">—</span>
+                </div>
+                <div class="coin-wrapper flex flex-col items-center gap-2">
+                  <div id="coin-2" class="coin">
+                    <div class="coin-face coin-yang flex-col gap-1">
+                      <div class="coin-square-hole"></div>
+                      <span class="text-[9px] font-bold tracking-wider uppercase">Cara (3)</span>
+                    </div>
+                    <div class="coin-face coin-yin flex-col gap-1">
+                      <div class="coin-square-hole"></div>
+                      <span class="text-[9px] font-bold tracking-wider uppercase">Cruz (2)</span>
+                    </div>
+                  </div>
+                  <span id="coin-label-2" class="text-[11px] text-stone-400">—</span>
+                </div>
+              </div>
+
+              <div id="last-cast-summary" class="mt-4 min-h-[28px] text-center text-sm text-gold-light/90 font-medium">
+                Pulsa &ldquo;Lanzar Monedas&rdquo; para iniciar la consulta.
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 mt-6">
+              <button id="btn-cast-one" class="gold-btn px-5 py-3 rounded-xl font-semibold text-sm flex items-center gap-2 cursor-pointer">
+                <span>Lanzar Monedas</span>
+              </button>
+              <button id="btn-cast-all" class="jade-btn px-5 py-3 rounded-xl font-medium text-sm cursor-pointer">
+                Lanzamiento Rápido (6)
+              </button>
+              <button id="btn-reset-oracle" class="px-4 py-3 rounded-xl border border-stone-700 hover:border-gold/50 text-stone-300 hover:text-gold-light text-sm transition cursor-pointer">
+                Nueva Consulta
+              </button>
+            </div>
+          </div>
+
+          <div class="mystic-border rounded-2xl bg-obsidian-card/70 p-5">
+            <h3 class="font-serif text-sm uppercase tracking-widest text-gold mb-3">Asignación de Valores (Método del Libro)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-stone-300">
+              <div class="rounded-lg bg-obsidian/70 border border-stone-800 p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold text-stone-100">2 Caras + 1 Cruz = <span class="text-gold">8</span></div>
+                  <div class="text-stone-400">Línea Yang joven (fija)</div>
+                </div>
+                <span class="font-mono text-gold text-sm tracking-widest">━━━━━━</span>
+              </div>
+              <div class="rounded-lg bg-obsidian/70 border border-stone-800 p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold text-stone-100">2 Cruces + 1 Cara = <span class="text-gold">7</span></div>
+                  <div class="text-stone-400">Línea Yin joven (fija)</div>
+                </div>
+                <span class="font-mono text-stone-300 text-sm tracking-widest">━━&nbsp;&nbsp;━━</span>
+              </div>
+              <div class="rounded-lg bg-obsidian/70 border border-gold/30 p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold text-gold-light">3 Caras = <span class="text-gold">9</span></div>
+                  <div class="text-stone-400">Yang móvil (muta a Yin)</div>
+                </div>
+                <span class="font-mono text-gold-light text-sm">━━○━━</span>
+              </div>
+              <div class="rounded-lg bg-obsidian/70 border border-jade-light/40 p-3 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-semibold text-emerald-300">3 Cruces = <span class="text-emerald-300">6</span></div>
+                  <div class="text-stone-400">Yin móvil (muta a Yang)</div>
+                </div>
+                <span class="font-mono text-emerald-300 text-sm">━━×━━</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="mystic-border rounded-2xl bg-obsidian-card/90 p-5 sm:p-6 flex flex-col h-full">
+            <h3 class="font-serif text-lg text-gold-light text-center mb-4">Construcción del Hexagrama</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4 flex-1">
+              <div class="rounded-xl bg-obsidian/80 border border-gold/20 p-4 flex flex-col items-center">
+                <span class="text-[11px] uppercase tracking-widest text-gold/80 mb-3">Principal</span>
+                <div id="primary-hex-visual" class="w-full max-w-[180px] flex flex-col-reverse gap-2.5 min-h-[168px] justify-center"></div>
+                <div id="primary-hex-info" class="mt-4 text-center">
+                  <p class="text-xs text-stone-500">Esperando las 6 líneas...</p>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-obsidian/80 border border-jade-light/30 p-4 flex flex-col items-center">
+                <span class="text-[11px] uppercase tracking-widest text-emerald-300/90 mb-3">Transformado</span>
+                <div id="transformed-hex-visual" class="w-full max-w-[180px] flex flex-col-reverse gap-2.5 min-h-[168px] justify-center">
+                  <p class="text-[11px] text-stone-600 text-center">Solo si hay líneas móviles (6 o 9)</p>
+                </div>
+                <div id="transformed-hex-info" class="mt-4 text-center">
+                  <p class="text-xs text-stone-500">—</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="post-cast-actions" class="hidden mt-5 pt-5 border-t border-gold/15 flex flex-col gap-3">
+              <div class="flex flex-wrap gap-2 justify-center">
+                <button id="btn-read-primary" class="gold-btn px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+                  Leer Hexagrama Principal
+                </button>
+                <button id="btn-read-transformed" class="hidden jade-btn px-4 py-2 rounded-lg text-xs font-medium cursor-pointer">
+                  Leer Transformado
+                </button>
+              </div>
+              <div>
+                <label for="oracle-notes" class="block text-[11px] uppercase tracking-wider text-stone-400 mb-1">
+                  Notas personales para tu Diario de Sincronicidad
+                </label>
+                <textarea id="oracle-notes" rows="2" placeholder="Reflexiones, sueños o resonancias con tu momento actual..." class="w-full rounded-lg bg-obsidian border border-stone-700 focus:border-gold px-3 py-2 text-xs text-stone-200 outline-none"></textarea>
+              </div>
+              <button id="btn-save-journal" class="w-full jade-btn py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider cursor-pointer">
+                Guardar Consulta en el Diario
+              </button>
+              <button id="btn-export-pdf" class="w-full gold-btn py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <span>Guardar / Descargar en PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="oracle-reading-panel" class="hidden mt-6 mystic-border rounded-2xl bg-obsidian-card/95 p-6 sm:p-8 text-center"></div>
+    </section>
+
+    <!-- ==================== PESTAÑA 2: BIBLIOTECA DE HEXAGRAMAS ==================== -->
+    <section id="tab-library" class="tab-panel">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold">Biblioteca de los 64 Hexagramas</h2>
+          <p class="text-sm text-stone-400 mt-1">
+            Fichas completas y ampliadas para los 64 hexagramas con ilustraciones SVG en dorado y jade y soporte para imágenes locales.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <input
+            id="library-search"
+            type="text"
+            placeholder="Buscar número, nombre, pinyin, palabra..."
+            class="w-full sm:w-64 rounded-xl bg-obsidian-card border border-gold/25 focus:border-gold px-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 outline-none"
+          />
+          <select id="library-filter" class="rounded-xl bg-obsidian-card border border-gold/25 focus:border-gold px-3 py-2.5 text-sm text-stone-200 outline-none">
+            <option value="all">Todos (1–64)</option>
+            <option value="featured">Destacados (1–4, 9)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 mystic-border rounded-2xl bg-obsidian-card/85 p-4 max-h-[76vh] overflow-y-auto">
+          <div id="library-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div id="library-detail" class="mystic-border rounded-2xl bg-obsidian-card/95 p-5 sm:p-8 min-h-[420px]">
+            <p class="text-stone-400 text-sm text-center py-16">Selecciona un hexagrama para explorar su sabiduría.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 3: GUÍA Y FILOSOFÍA ==================== -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="space-y-6">
+        <div class="mystic-border rounded-2xl bg-obsidian-card/90 p-6 sm:p-8">
+          <h2 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold mb-3">Sincronicidad: El Puente entre el I Ching y Jung</h2>
+          <p class="text-stone-300 leading-relaxed text-sm sm:text-base max-w-4xl">
+            Carl Gustav Jung acuñó el concepto de <strong class="text-gold-light">sincronicidad</strong> para describir un principio de conexión acausal:
+            la coincidencia significativa entre un estado psíquico interno y un acontecimiento externo. Al consultar el <em>I Ching</em>,
+            el lanzamiento de las monedas no &ldquo;predice&rdquo; el futuro de forma mecánica, sino que fotografía la constelación energética y arquetípica
+            del momento presente, permitiendo un diálogo consciente con el inconsciente profundo.
+          </p>
+        </div>
+
+        <div class="mystic-border rounded-2xl bg-obsidian-card/90 p-6">
+          <h3 class="font-serif text-xl text-gold-light mb-4">Los Ocho Trigramas (Bagua)</h3>
+          <div id="bagua-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <div class="mystic-border rounded-2xl bg-obsidian-card/90 p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-serif text-xl text-gold-light">Tabla para Localizar Hexagramas (8×8)</h3>
+              <p class="text-xs text-stone-400">Cruza el <strong class="text-stone-200">Trigrama Superior</strong> (columnas) con el <strong class="text-stone-200">Trigrama Inferior</strong> (filas). Haz clic en cualquier celda para abrirlo.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto pb-2">
+            <table id="trigram-matrix" class="w-full min-w-[640px] border-collapse text-center text-xs"></table>
+          </div>
+        </div>
+
+        <div class="mystic-border rounded-2xl bg-obsidian-card/90 p-6">
+          <h3 class="font-serif text-xl text-gold-light mb-4">Los Cinco Elementos (Wu Xing)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div class="rounded-xl bg-obsidian/80 border border-emerald-700/40 p-4">
+              <div class="font-serif text-emerald-300 text-base mb-1">Madera (木)</div>
+              <p class="text-stone-400">Crecimiento, impulso vital, primavera, visión creativa. Genera al Fuego.</p>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 border border-red-700/40 p-4">
+              <div class="font-serif text-red-300 text-base mb-1">Fuego (火)</div>
+              <p class="text-stone-400">Consciencia, iluminación, verano, transformación. Genera a la Tierra.</p>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 border border-gold/40 p-4">
+              <div class="font-serif text-gold-light text-base mb-1">Tierra (土)</div>
+              <p class="text-stone-400">Estabilidad, receptividad, centro, contención materna. Genera al Metal.</p>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 border border-stone-500/40 p-4">
+              <div class="font-serif text-stone-200 text-base mb-1">Metal (金)</div>
+              <p class="text-stone-400">Estructura, discernimiento, otoño, límite y claridad. Genera al Agua.</p>
+            </div>
+            <div class="rounded-xl bg-obsidian/80 border border-sky-700/40 p-4">
+              <div class="font-serif text-sky-300 text-base mb-1">Agua (水)</div>
+              <p class="text-stone-400">Profundidad, inconsciente, invierno, sabiduría fluida. Genera a la Madera.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 4: DIARIO DE SINCRONICIDAD ==================== -->
+    <section id="tab-journal" class="tab-panel">
+      <div class="mystic-border rounded-2xl bg-obsidian-card/90 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold">Diario de Sincronicidad</h2>
+            <p class="text-sm text-stone-400 mt-1">Tus consultas se guardan localmente en este navegador (<code class="text-gold/80">localStorage</code>).</p>
+          </div>
+          <button id="btn-clear-journal" class="px-4 py-2 rounded-lg border border-red-800/60 text-red-300 hover:bg-red-900/30 text-xs transition cursor-pointer">
+            Vaciar Diario
+          </button>
+        </div>
+        <div id="journal-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-gold/15 bg-obsidian/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <span>&ldquo;I Ching y Jung: Sabiduría Ancestral, Psicología Profunda&rdquo; &middot; Psic. Octavio Torres Ramírez</span>
+      <span class="text-gold/70">Oráculo interactivo con almacenamiento local</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- UTILIDAD DE NOTIFICACIONES (TOAST) ----------
+    function showToast(message, type = 'gold') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const borderColor = type === 'jade' ? 'border-emerald-500/70' : type === 'error' ? 'border-red-500/70' : 'border-gold/70';
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl bg-obsidian-card/95 border ${borderColor} text-stone-100 text-xs sm:text-sm shadow-2xl backdrop-blur-md transition-all duration-300`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    // ---------- DEFINICIÓN DE LOS 8 TRIGRAMAS (BAGUA) ----------
+    const TRIGRAMS = [
+      { key: 'qian', symbol: '☰', char: '乾', name: 'Cielo',   pinyin: 'Qián', lines: '111', attr: 'Lo Creativo, fuerza, padre', element: 'Metal' },
+      { key: 'kun',  symbol: '☷', char: '坤', name: 'Tierra',  pinyin: 'Kūn',  lines: '000', attr: 'Lo Receptivo, entrega, madre', element: 'Tierra' },
+      { key: 'zhen', symbol: '☳', char: '震', name: 'Trueno',  pinyin: 'Zhèn', lines: '100', attr: 'Lo Suscitativo, impulso', element: 'Madera' },
+      { key: 'kan',  symbol: '☵', char: '坎', name: 'Agua',    pinyin: 'Kǎn',  lines: '010', attr: 'Lo Abismal, peligro, profundidad', element: 'Agua' },
+      { key: 'gen',  symbol: '☶', char: '艮', name: 'Montaña', pinyin: 'Gèn',  lines: '001', attr: 'El Aquietamiento, quietud', element: 'Tierra' },
+      { key: 'xun',  symbol: '☴', char: '巽', name: 'Viento',  pinyin: 'Xùn',  lines: '011', attr: 'Lo Suave, penetración', element: 'Madera' },
+      { key: 'li',   symbol: '☲', char: '離', name: 'Fuego',   pinyin: 'Lí',   lines: '101', attr: 'Lo Adherente, claridad', element: 'Fuego' },
+      { key: 'dui',  symbol: '☱', char: '兌', name: 'Lago',    pinyin: 'Duì',  lines: '110', attr: 'Lo Sereno, alegría', element: 'Metal' }
+    ];
+    const TRIGRAM_BY_KEY = Object.fromEntries(TRIGRAMS.map(t => [t.key, t]));
+
+    // ---------- LOS 64 HEXAGRAMAS (King Wen) ----------
+    const HEXAGRAM_LIST = [
+      [1, 'Lo Creativo', '乾', 'Qián', 'qian', 'qian', 'Fuerza primordial, impulso creador e iniciación consciente.'],
+      [2, 'Lo Receptivo', '坤', 'Kūn', 'kun', 'kun', 'Entrega fértil, contención y apertura a lo que emerge del inconsciente.'],
+      [3, 'La Dificultad Inicial', '屯', 'Zhūn', 'zhen', 'kan', 'El parto de lo nuevo requiere orden, paciencia y apoyo en medio del caos.'],
+      [4, 'La Inocencia', '蒙', 'Méng', 'kan', 'gen', 'El aprendiz ante el misterio: humildad, disciplina y escucha interior.'],
+      [5, 'La Espera', '需', 'Xū', 'qian', 'kan', 'Nutrir la confianza mientras maduran las condiciones externas.'],
+      [6, 'El Conflicto', '訟', 'Sòng', 'kan', 'qian', 'Tensión entre voluntad y realidad; buscar mediación antes que imponer.'],
+      [7, 'El Ejército', '師', 'Shī', 'kan', 'kun', 'Disciplina interior y liderazgo ético para canalizar la energía colectiva.'],
+      [8, 'La Solidaridad', '比', 'Bǐ', 'kun', 'kan', 'Unión genuina en torno a un centro común y sincero.'],
+      [9, 'La Pequeña Fuerza Domesticadora', '小畜', 'Xiǎo Xù', 'qian', 'xun', 'Acumulación gradual y refinamiento mediante la persistencia suave (El Refinamiento / La Fuerza de lo Suave).'],
+      [10, 'El Porte', '履', 'Lǚ', 'dui', 'qian', 'Caminar con cuidado sobre la cola del tigre: consciencia y respeto.'],
+      [11, 'La Paz', '泰', 'Tài', 'qian', 'kun', 'Armonía entre Cielo y Tierra; flujo libre entre consciencia e inconsciente.'],
+      [12, 'El Estancamiento', '否', 'Pǐ', 'kun', 'qian', 'Cierre temporal de la comunicación; tiempo de recogimiento interior.'],
+      [13, 'Comunidad con los Hombres', '同人', 'Tóng Rén', 'li', 'qian', 'Fraternidad abierta fundada en la claridad y el propósito elevado.'],
+      [14, 'La Posesión de lo Grande', '大有', 'Dà Yǒu', 'qian', 'li', 'Abundancia sostenida por la lucidez y la generosidad.'],
+      [15, 'La Modestia', '謙', 'Qiān', 'gen', 'kun', 'La grandeza verdadera se expresa sin ostentación y equilibra los extremos.'],
+      [16, 'El Entusiasmo', '豫', 'Yù', 'kun', 'zhen', 'Fuerza inspiradora que mueve a los demás cuando se alinea con la verdad.'],
+      [17, 'El Seguimiento', '隨', 'Suí', 'zhen', 'dui', 'Adaptarse con fluidez al ritmo del tiempo sin perder el eje.'],
+      [18, 'El Trabajo en lo Echado a Perder', '蠱', 'Gǔ', 'xun', 'gen', 'Reparar herencias antiguas y patrones inconscientes estancados.'],
+      [19, 'El Acercamiento', '臨', 'Lín', 'dui', 'kun', 'Crecimiento de la luz que exige vigilancia y responsabilidad.'],
+      [20, 'La Contemplación', '觀', 'Guān', 'kun', 'xun', 'Observar con serenidad y perspectiva para comprender el todo.'],
+      [21, 'La Mordedura Tajante', '噬嗑', 'Shì Kè', 'zhen', 'li', 'Esclarecer y remover obstáculos mediante una decisión justa.'],
+      [22, 'La Gracia', '賁', 'Bì', 'li', 'gen', 'La belleza formal como reflejo armónico del contenido interior.'],
+      [23, 'La Desintegración', '剝', 'Bō', 'kun', 'gen', 'Aceptar lo que se desmorona para dar paso a un nuevo ciclo.'],
+      [24, 'El Retorno', '復', 'Fù', 'zhen', 'kun', 'El regreso de la luz tras la oscuridad más profunda del invierno.'],
+      [25, 'La Inocencia (Sin Falsedad)', '無妄', 'Wú Wàng', 'zhen', 'qian', 'Espontaneidad pura alineada con el orden natural, libre de artificios.'],
+      [26, 'La Fuerza Domesticadora de lo Grande', '大畜', 'Dà Chù', 'qian', 'gen', 'Acumular energía psíquica y sabiduría mediante la contención.'],
+      [27, 'Las Comisuras de la Boca', '頤', 'Yí', 'zhen', 'gen', 'Atender con cuidado cómo y con qué nutrimos cuerpo, mente y alma.'],
+      [28, 'La Preponderancia de lo Grande', '大過', 'Dà Guò', 'xun', 'dui', 'La viga maestra se curva: tiempo extraordinario que exige valor.'],
+      [29, 'Lo Abismal', '坎', 'Kǎn', 'kan', 'kan', 'Atravesar las aguas profundas manteniendo la sinceridad del corazón.'],
+      [30, 'Lo Adherente (El Fuego)', '離', 'Lí', 'li', 'li', 'Cultivar una claridad luminosa que dependa de lo duradero.'],
+      [31, 'El Influjo', '咸', 'Xián', 'gen', 'dui', 'Atracción mutua y resonancia afectiva que nace de la receptividad.'],
+      [32, 'La Duración', '恆', 'Héng', 'xun', 'zhen', 'Perseverancia dinámica en el centro del cambio constante.'],
+      [33, 'La Retirada', '遁', 'Dùn', 'gen', 'qian', 'Apartarse a tiempo para preservar la integridad interior.'],
+      [34, 'El Poder de lo Grande', '大壯', 'Dà Zhuàng', 'qian', 'zhen', 'Gran energía que requiere moderación y sentido de justicia.'],
+      [35, 'El Progreso', '晉', 'Jìn', 'kun', 'li', 'El sol asciende sobre la tierra: avance luminoso y reconocimiento.'],
+      [36, 'El Oscurecimiento de la Luz', '明夷', 'Míng Yí', 'li', 'kun', 'Proteger la luz interior en tiempos adversos o de incomprensión.'],
+      [37, 'El Clan (La Familia)', '家人', 'Jiā Rén', 'li', 'xun', 'Orden, palabra veraz y afecto en el núcleo íntimo.'],
+      [38, 'El Antagonismo', '睽', 'Kuí', 'dui', 'li', 'Reconocer la complementariedad oculta dentro de las diferencias.'],
+      [39, 'El Impedimento', '蹇', 'Jiǎn', 'gen', 'kan', 'Ante el obstáculo externo, volverse hacia adentro para transformarse.'],
+      [40, 'La Liberación', '解', 'Xiè', 'kan', 'zhen', 'Alivio de la tensión acumulada; perdonar y seguir adelante.'],
+      [41, 'La Merma', '損', 'Sǔn', 'dui', 'gen', 'Disminuir lo superfluo con sinceridad para fortalecer lo esencial.'],
+      [42, 'El Aumento', '益', 'Yì', 'zhen', 'xun', 'Crecimiento fecundo cuando lo superior nutre a lo inferior.'],
+      [43, 'El Desbordamiento', '夬', 'Guài', 'qian', 'dui', 'Decisión clara y abierta para resolver lo que ya no puede sostenerse.'],
+      [44, 'Ir al Encuentro', '姤', 'Gòu', 'xun', 'qian', 'Atención vigilante ante una fuerza emergente que entra sin avisar.'],
+      [45, 'La Reunión', '萃', 'Cuì', 'kun', 'dui', 'Congregar energías en torno a un propósito sagrado y compartido.'],
+      [46, 'La Subida', '升', 'Shēng', 'xun', 'kun', 'Ascenso gradual, paciente y arraigado como la madera bajo la tierra.'],
+      [47, 'La Desazón', '困', 'Kùn', 'kan', 'dui', 'En la prueba de agotamiento se revela la firmeza del carácter.'],
+      [48, 'El Pozo de Agua', '井', 'Jǐng', 'xun', 'kan', 'La fuente inagotable de sabiduría colectiva permanece siempre allí.'],
+      [49, 'La Revolución', '革', 'Gé', 'li', 'dui', 'Muda profunda y necesaria cuando el tiempo está maduro.'],
+      [50, 'El Caldero', '鼎', 'Dǐng', 'xun', 'li', 'Alquimia interior que refina y consagra lo que ha sido transformado.'],
+      [51, 'Lo Suscitativo (El Trueno)', '震', 'Zhèn', 'zhen', 'zhen', 'La sacudida despierta la consciencia; mantener la calma en el centro.'],
+      [52, 'El Aquietamiento', '艮', 'Gèn', 'gen', 'gen', 'Detener la mente en quietud para habitar el instante presente.'],
+      [53, 'La Evolución', '漸', 'Jiàn', 'gen', 'xun', 'Desarrollo orgánico y progresivo, como el vuelo ordenado de las ocas.'],
+      [54, 'La Muchacha que se Casa', '歸妹', 'Guī Mèi', 'dui', 'zhen', 'Prudencia ante compromisos impulsivos; distinguir deseo de destino.'],
+      [55, 'La Plenitud', '豐', 'Fēng', 'li', 'zhen', 'Momento de máxima luz que invita a actuar con claridad sin apego.'],
+      [56, 'El Andariego', '旅', 'Lǚ', 'gen', 'li', 'Tránsito ligero por lo desconocido: humildad y atención despierta.'],
+      [57, 'Lo Suave (El Viento)', '巽', 'Xùn', 'xun', 'xun', 'Penetración constante y amable que transforma desde dentro.'],
+      [58, 'Lo Sereno (El Lago)', '兌', 'Duì', 'dui', 'dui', 'Alegría genuina nacida del intercambio sincero y la apertura.'],
+      [59, 'La Disolución', '渙', 'Huàn', 'kan', 'xun', 'Disolver la rigidez del ego para restaurar la fluidez vital.'],
+      [60, 'La Restricción', '節', 'Jié', 'dui', 'kan', 'Límites saludables que dan forma y sostén a la energía.'],
+      [61, 'La Verdad Interior', '中孚', 'Zhōng Fú', 'dui', 'xun', 'Sinceridad profunda del corazón que resuena incluso más allá de las palabras.'],
+      [62, 'La Preponderancia de lo Pequeño', '小過', 'Xiǎo Guò', 'gen', 'zhen', 'En tiempos delicados conviene atender los pequeños detalles con humildad.'],
+      [63, 'Después de la Consumación', '既濟', 'Jì Jì', 'li', 'kan', 'Equilibrio perfecto alcanzado; cuidar los detalles para evitar el descuido.'],
+      [64, 'Antes de la Consumación', '未濟', 'Wèi Jì', 'kan', 'li', 'Transición abierta hacia un nuevo orden: cautela, esperanza y discernimiento.']
+    ];
+
+    // ---------- CONTENIDO ESPECÍFICO DETALLADO (1, 2, 3, 4 y 9) ----------
+    const FEATURED_HEXAGRAMS = {
+      1: {
+        imageDesc: 'Dragón dorado ascendiendo en un disco solar',
+        fileHint: '1000131343.png',
+        judgment: 'Sublime éxito. Favorable perseverancia.',
+        confucius: 'El movimiento del Cielo es poderoso. El hombre noble, siguiendo este ejemplo, se esfuerza sin cesar.',
+        lines: [
+          { num: 1, title: 'Nueve al comienzo', text: 'Dragón oculto. No actúes. La energía creadora aún se gesta en lo profundo y necesita madurar antes de exponerse.' },
+          { num: 2, title: 'Nueve en el segundo lugar', text: 'El dragón aparece en el campo. Favorable es ver al gran hombre. El potencial creativo comienza a manifestarse y busca guía.' },
+          { num: 3, title: 'Nueve en el tercer lugar', text: 'El hombre noble trabaja activamente todo el día y por la tarde permanece alerta. Hay peligro, pero no hay falta.' },
+          { num: 4, title: 'Nueve en el cuarto lugar', text: 'Salto vacilante sobre el abismo. Ninguna falta. Se prueba el impulso entre permanecer en la seguridad o ascender.' },
+          { num: 5, title: 'Nueve en el quinto lugar', text: 'Dragón volando en el cielo. Favorable es ver al gran hombre. Plena realización y maestría consciente de la energía solar.' },
+          { num: 6, title: 'Nueve arriba', text: 'Dragón arrogante tendrá motivo de arrepentimiento. Todo exceso que ignora los límites naturales prepara su propio declive.' }
+        ],
+        jung: 'Representa el arquetipo del Self (Sí-mismo) y el impulso creador que inaugura el proceso de individuación. Simboliza la luz consciente emergiendo con fuerza solar, pero advierte sobre el riesgo de la inflación del ego si se pierde el vínculo con la humildad y lo receptivo.'
+      },
+      2: {
+        imageDesc: 'Dos dragones (agua y fuego) formando el Taijitu',
+        fileHint: '1000131344.png',
+        judgment: 'Sublime éxito. Favorable es la perseverancia de la yegua. Si el hombre noble emprende algo y quiere ir adelante, se extravía; si sigue, encuentra guía.',
+        confucius: 'La disposición de la Tierra es receptiva y devota. Así, el hombre noble, con amplitud de carácter, sostiene al mundo exterior.',
+        lines: [
+          { num: 1, title: 'Seis al comienzo', text: 'Si pisas escarcha, se aproxima el hielo sólido. Atiende las primeras señales sutiles del cambio interior.' },
+          { num: 2, title: 'Seis en el segundo lugar', text: 'Recto, cuadrado, grande. Sin propósito, nada deja de ser favorable. La alineación natural no requiere esfuerzo forzado.' },
+          { num: 3, title: 'Seis en el tercer lugar', text: 'Líneas ocultas. Uno es capaz de permanecer perseverante. Si sirves a una causa elevada, no busques el brillo personal.' },
+          { num: 4, title: 'Seis en el cuarto lugar', text: 'Un saco atado. Ninguna falta, ninguna alabanza. Tiempo de discreción, contención y resguardo interior.' },
+          { num: 5, title: 'Seis en el quinto lugar', text: 'Una vestidura inferior amarilla trae sublime ventura. La humildad auténtica ocupa con gracia un lugar central.' },
+          { num: 6, title: 'Seis arriba', text: 'Dragones combaten en la pradera. Su sangre es negra y amarilla. Cuando lo receptivo compite como si fuera dominante, surge la lucha interna.' }
+        ],
+        jung: 'Encarna el arquetipo de la Madre Tierra, la matriz del inconsciente y la función receptiva del Ánima. No es pasividad vacía, sino la capacidad fértil de contener, escuchar y dar forma a la energía creadora del inconsciente.'
+      },
+      3: {
+        imageDesc: 'Brotes emergiendo bajo una tormenta y un rostro ancestral',
+        fileHint: '1000131345.png',
+        judgment: 'Dificultad en el comienzo: sublime éxito, favorable perseverancia. No debe emprenderse nada todavía; es favorable designar ayudantes.',
+        confucius: 'Nubes y trueno: así es la imagen de la Dificultad Inicial. El hombre noble teje orden a partir de la confusión.',
+        lines: [
+          { num: 1, title: 'Nueve al comienzo', text: 'Vacilación y obstáculo. Es favorable permanecer perseverante y buscar aliados leales con humildad.' },
+          { num: 2, title: 'Seis en el segundo lugar', text: 'Las dificultades se acumulan. El camino parece detenerse; la paciencia y la fidelidad interior evitan compromisos prematuros.' },
+          { num: 3, title: 'Seis en el tercer lugar', text: 'Quien caza ciervos sin guía solo se pierde en el bosque. El noble comprende los límites y desiste de forzar.' },
+          { num: 4, title: 'Seis en el cuarto lugar', text: 'Caballo y carruaje se separan. Buscar la unión con sinceridad trae ventura y claridad.' },
+          { num: 5, title: 'Nueve en el quinto lugar', text: 'Dificultades en la bendición. Pequeña perseverancia trae buena fortuna; en asuntos grandes es preciso esperar.' },
+          { num: 6, title: 'Seis arriba', text: 'Caballo y carruaje se separan y fluyen lágrimas de sangre. Aceptar el final del intento equivocado abre un nuevo comienzo.' }
+        ],
+        jung: 'Alude al nacimiento de un nuevo proceso psíquico y a la resistencia natural del inconsciente frente a lo desconocido. Como un brote bajo la tormenta, el crecimiento exige estructura, paciencia y el acompañamiento de fuerzas internas afines.'
+      },
+      4: {
+        imageDesc: 'El joven buscando al maestro en la pirámide bajo el sol Yin-Yang',
+        fileHint: '1000131346.png',
+        judgment: 'Inocencia: éxito. No soy yo quien busca al joven ignorante; el joven ignorante me busca a mí. Al primer oráculo respondo; si pregunta dos o tres veces, ya es importunidad.',
+        confucius: 'Una fuente brota al pie de la montaña: así es la imagen de la Inocencia. El hombre noble nutre su carácter mediante la acción íntegra y decidida.',
+        lines: [
+          { num: 1, title: 'Seis al comienzo', text: 'Para desarrollar al inexperto es favorable la disciplina justa. Liberar cadenas innecesarias con claridad educativa.' },
+          { num: 2, title: 'Nueve en el segundo lugar', text: 'Soportar con bondad al inocente trae ventura. La firmeza compasiva guía el despertar de la consciencia.' },
+          { num: 3, title: 'Seis en el tercer lugar', text: 'No te entregues a lo que pierde su eje al ver brillo externo. Mantén la dignidad y la escucha interior.' },
+          { num: 4, title: 'Seis en el cuarto lugar', text: 'La ignorancia enredada trae humillación. Aislarse de la realidad y del consejo frena el aprendizaje.' },
+          { num: 5, title: 'Seis en el quinto lugar', text: 'Inocencia juvenil trae buena fortuna. La apertura sincera y humilde frente al maestro interior permite crecer.' },
+          { num: 6, title: 'Nueve arriba', text: 'Al corregir la ignorancia no conviene cometer transgresiones. El verdadero límite protege y no destruye.' }
+        ],
+        jung: 'Simboliza el proceso de aprendizaje iniciático y la confrontación con la sombra. El aprendiz que asciende la pirámide representa al ego que reconoce su ignorancia y busca el encuentro honesto con el arquetipo del Viejo Sabio.'
+      },
+      9: {
+        subtitle: 'También conocido como El Refinamiento o La Fuerza de lo Suave',
+        imageDesc: 'Viento y nubes suaves sobre el cielo',
+        fileHint: 'hexagrama-9.png',
+        structureDesc: 'El viento soplando en el cielo: una fuerza suave pero persistente que influye y acumula pequeñas cantidades de energía, como nubes que se forman en lo alto pero aún no dejan caer su lluvia.',
+        dynamics: 'El Viento sobre el Cielo muestra una fuerza suave y flexible que restringe o modera temporalmente una fuerza grande y activa.',
+        judgment: 'El Poder Doméstico de lo Pequeño: éxito. Nubes densas, pero no llueve. Viene de nuestros suburbios occidentales.',
+        judgmentNote: 'Aunque existe acumulación prometedora ("nubes densas"), aún no es el momento de su manifestación plena ("no llueve"). Los "suburbios occidentales" aluden a una influencia periférica que requiere tiempo para madurar (oeste = receptividad y acumulación, Xun). Pese a la restricción, el veredicto es de éxito.',
+        confucius: 'El viento sopla sobre el cielo: la imagen del Poder Doméstico de lo Pequeño. El hombre noble, siguiendo este ejemplo, refina su carácter y embellece sus modales.',
+        confuciusNote: 'El verdadero poder se alcanza con persistencia suave, refinando carácter y conducta día a día.',
+        lines: [
+          { num: 1, title: 'Nueve al principio', text: 'Regreso al propio camino. ¿Qué error podría haber? Buena fortuna. La fuerza inicial se corrige y vuelve a su curso natural; mantenerse fiel a los propios principios evita errores mediante la autoconciencia temprana.' },
+          { num: 2, title: 'Nueve en el segundo lugar', text: 'Dejarse llevar y regresar. Buena fortuna. Sabiduría de ser flexible y receptivo ante influencias suaves y positivas (Xun).' },
+          { num: 3, title: 'Nueve en el tercer lugar', text: 'Los radios del carro se sueltan. Marido y esposa giran los ojos. Tensión, falta de soporte y discordia en relaciones cercanas al insistir en la propia fuerza sin ceder a la influencia suave.' },
+          { num: 4, title: 'Seis en el cuarto lugar', text: 'Si eres sincero, la sangre se va y el temor desaparece. Sin culpa. La sinceridad y autenticidad disipan el peligro y la ansiedad.' },
+          { num: 5, title: 'Nueve en el quinto lugar', text: 'Si eres sincero y estás conectado, eres rico junto con tus vecinos. En posición de influencia, la sinceridad crea lazos sólidos y prosperidad compartida mediante cooperación mutua.' },
+          { num: 6, title: 'Nueve arriba', text: 'Ya ha llovido y hay descanso. La virtud es exaltada. La perseverancia de la mujer es peligrosa. La luna está casi llena, el avance del hombre noble trae desgracia. Fin del proceso de acumulación; advierte contra aferrarse rígidamente a una posición o avanzar cuando el ciclo está por cambiar. Momento de consolidar y reconocer límites.' }
+        ],
+        jung: 'Arquetipo de la restricción de la energía psíquica a través de influencias sutiles. Xun (Viento) representa las corrientes sutiles del inconsciente (intuiciones e impulsos) y Qian (Cielo) la fuerza del ego, voluntad y dirección consciente. Las seis líneas muestran la evolución interna: corrección temprana guiada por el inconsciente (1), aceptación flexible (2), tensión por rigidez del ego (3), sinceridad que disipa ansiedad (4), cooperación armónica conciencia-inconsciente (5) y consolidación evitando rigidez (6). Sincronicidad: requiere receptividad hacia las intuiciones y las "pequeñas voces" del inconsciente.',
+        linked: {
+          nuclear: 'Li (離 — Fuego, Adherencia): necesidad de claridad interior y visión.',
+          related: 'Si muta la primera línea, se transforma en #26, El Poder Doméstico de lo Grande.'
+        },
+        keywords: ['Acumulación gradual', 'Restricción suave', 'Influencia sutil', 'Refinamiento personal', 'Moderación', 'Paciencia', 'Receptividad a la guía interior'],
+        advice: 'Se logra más mediante la persistencia suave y la moderación que con la fuerza bruta. Consejo: sé paciente y deja que los procesos maduren gradualmente, prefiere la influencia sutil sobre la confrontación directa, enfócate en el refinamiento personal, escucha tus intuiciones y evita la rigidez cuando las circunstancias pidan flexibilidad.'
+      }
+    };
+
+    const HEX_BY_NUM = {};
+    const HEX_BY_CODE = {};
+    HEXAGRAM_LIST.forEach(([num, name, char, pinyin, lower, upper, summary]) => {
+      const lowerT = TRIGRAM_BY_KEY[lower];
+      const upperT = TRIGRAM_BY_KEY[upper];
+      const fullLines = lowerT.lines + upperT.lines;
+      const obj = { num, name, char, pinyin, lower, upper, lowerT, upperT, fullLines, summary, featured: FEATURED_HEXAGRAMS[num] || null };
+      HEX_BY_NUM[num] = obj;
+      HEX_BY_CODE[fullLines] = obj;
+    });
+
+    // ---------- MOTOR DE SÍNTESIS ARQUETÍPICA PARA LOS 64 HEXAGRAMAS ----------
+    const TRIGRAM_ARCHETYPE = {
+      qian: { nature: 'Cielo', jung: 'la voluntad consciente, el ego activo y el impulso creador', verb: 'iniciar y dirigir con firmeza', quality: 'fuerza creativa' },
+      kun:  { nature: 'Tierra', jung: 'la matriz del inconsciente, la receptividad y la contención materna', verb: 'sostener y acoger con entrega', quality: 'receptividad fértil' },
+      zhen: { nature: 'Trueno', jung: 'el despertar súbito, la energía instintiva y el impulso renovador', verb: 'sacudir la inercia y activar', quality: 'movimiento despertador' },
+      kan:  { nature: 'Agua', jung: 'las profundidades abismales del inconsciente, la prueba y la emoción intensa', verb: 'atravesar el abismo con sinceridad', quality: 'profundidad fluida' },
+      gen:  { nature: 'Montaña', jung: 'la contención, el límite saludable y la quietud reflexiva', verb: 'detenerse y observar con serenidad', quality: 'quietud firme' },
+      xun:  { nature: 'Viento', jung: 'las corrientes sutiles de la intuición y la influencia penetrante', verb: 'penetrar y moldear con suavidad', quality: 'penetración suave' },
+      li:   { nature: 'Fuego', jung: 'la luz de la consciencia, la lucidez interior y el discernimiento', verb: 'iluminar y clarificar el centro', quality: 'claridad luminosa' },
+      dui:  { nature: 'Lago', jung: 'el intercambio afectivo, la alegría serena y la apertura comunicativa', verb: 'abrirse y dialogar con autenticidad', quality: 'serenidad abierta' }
+    };
+
+    function computeNuclearHex(hex) {
+      const b = hex.fullLines;
+      const nuclearCode = b[1] + b[2] + b[3] + b[2] + b[3] + b[4];
+      return HEX_BY_CODE[nuclearCode] || hex;
+    }
+
+    function computeRelatedHex(hex) {
+      const firstBit = hex.fullLines[0] === '1' ? '0' : '1';
+      const relCode = firstBit + hex.fullLines.slice(1);
+      return HEX_BY_CODE[relCode] || hex;
+    }
+
+    function getCompleteHexagramData(hex) {
+      if (hex.featured) {
+        const f = hex.featured;
+        const nuclear = computeNuclearHex(hex);
+        const related = computeRelatedHex(hex);
+        return {
+          ...f,
+          structureDesc: f.structureDesc || `${hex.upperT.name} (${hex.upperT.symbol}) sobre ${hex.lowerT.name} (${hex.lowerT.symbol}): ${hex.summary}`,
+          dynamics: f.dynamics || `El trigrama superior ${hex.upperT.name} (${TRIGRAM_ARCHETYPE[hex.upper].quality}) interactúa con el inferior ${hex.lowerT.name} (${TRIGRAM_ARCHETYPE[hex.lower].quality}), invitando a ${TRIGRAM_ARCHETYPE[hex.lower].verb} para armonizar con ${TRIGRAM_ARCHETYPE[hex.upper].verb}.`,
+          judgmentNote: f.judgmentNote || `Este juicio orienta la situación actual (${hex.name}): reconoce la tensión creativa entre ${hex.upperT.name} y ${hex.lowerT.name} y actúa en sintonía con el tiempo.`,
+          confuciusNote: f.confuciusNote || `En el cultivo personal, la imagen invita al consultante a integrar la ${TRIGRAM_ARCHETYPE[hex.upper].quality} con la ${TRIGRAM_ARCHETYPE[hex.lower].quality} en la vida cotidiana.`,
+          linked: f.linked || {
+            nuclear: `#${nuclear.num} ${nuclear.name} (${nuclear.char}, ${nuclear.pinyin}) — revela la dinámica interior oculta.`,
+            related: `Si muta la primera línea, se transforma en #${related.num} ${related.name} (${related.char}, ${related.pinyin}).`
+          },
+          keywords: f.keywords || [hex.name, hex.upperT.name, hex.lowerT.name, TRIGRAM_ARCHETYPE[hex.upper].quality, TRIGRAM_ARCHETYPE[hex.lower].quality, 'Sincronicidad'],
+          advice: f.advice || `En conjunto, #${hex.num} ${hex.name} enseña a honrar el ritmo de ${hex.upperT.name} sobre ${hex.lowerT.name}: ${hex.summary} Mantén la consciencia despierta, escucha las señales sutiles y actúa con equilibrio.`
+        };
+      }
+
+      const upA = TRIGRAM_ARCHETYPE[hex.upper];
+      const lowA = TRIGRAM_ARCHETYPE[hex.lower];
+      const nuclear = computeNuclearHex(hex);
+      const related = computeRelatedHex(hex);
+      const bits = hex.fullLines.split('');
+
+      const linePositions = [
+        { pos: 'al principio', focus: 'el inicio del ciclo y la actitud semilla' },
+        { pos: 'en el segundo lugar', focus: 'la estabilidad interior y el centro del ámbito propio' },
+        { pos: 'en el tercer lugar', focus: 'la transición, el umbral de tensión y la prueba del ego' },
+        { pos: 'en el cuarto lugar', focus: 'el acercamiento al mundo exterior y el discernimiento prudente' },
+        { pos: 'en el quinto lugar', focus: 'la posición de madurez, liderazgo e integración consciente' },
+        { pos: 'arriba', focus: 'la culminación, el límite del proceso y la transformación venidera' }
+      ];
+
+      const lines = bits.map((bit, i) => {
+        const isYang = bit === '1';
+        const prefix = `${isYang ? 'Nueve' : 'Seis'} ${linePositions[i].pos}`;
+        const dynamicText = isYang
+          ? `Energía firme y activa en ${linePositions[i].focus}. Conviene actuar con integridad y moderar el impulso para no rigidizar la dinámica de ${hex.name}.`
+          : `Energía receptiva y adaptable en ${linePositions[i].focus}. Es favorable escuchar, contener y permitir que la situación de ${hex.name} madure sin forzarla.`;
+        return { num: i + 1, title: prefix, text: dynamicText };
+      });
+
+      return {
+        structureDesc: `${hex.upperT.name} (${hex.upperT.symbol}) sobre ${hex.lowerT.name} (${hex.lowerT.symbol}): ${hex.summary}`,
+        dynamics: `La fuerza superior de ${hex.upperT.name} (${upA.quality}) se combina con la base inferior de ${hex.lowerT.name} (${lowA.quality}), invitando a ${lowA.verb} para armonizar con ${upA.verb}.`,
+        judgment: `${hex.name}: ${hex.summary}`,
+        judgmentNote: `El Juicio del Rey Wen señala que el éxito en este tiempo depende de armonizar el impulso interno (${hex.lowerT.name}) con las condiciones externas (${hex.upperT.name}), evitando extremos.`,
+        confucius: `${hex.upperT.name} sobre ${hex.lowerT.name}: la imagen de ${hex.name}. El hombre noble cultiva ${lowA.quality} por dentro y expresa ${upA.quality} por fuera.`,
+        confuciusNote: `En el cultivo cotidiano, este hexagrama invita a ${lowA.verb} antes de actuar y a sostener ${upA.verb} con serenidad y consciencia.`,
+        lines,
+        jung: `Desde la psicología profunda de C. G. Jung, ${hex.name} refleja la interacción entre ${upA.jung} (${hex.upperT.name}) y ${lowA.jung} (${hex.lowerT.name}). Como principio de sincronicidad, invita a integrar la tensión entre la dirección consciente del ego y los movimientos sutiles del inconsciente.`,
+        linked: {
+          nuclear: `#${nuclear.num} ${nuclear.name} (${nuclear.char}, ${nuclear.pinyin}) — revela la dinámica interior oculta.`,
+          related: `Si muta la primera línea, se transforma en #${related.num} ${related.name} (${related.char}, ${related.pinyin}).`
+        },
+        keywords: [hex.name, hex.upperT.name, hex.lowerT.name, upA.quality, lowA.quality, 'Sincronicidad', 'Individuación'],
+        advice: `En conjunto, #${hex.num} ${hex.name} aconseja ${lowA.verb} con paciencia y ${upA.verb} con claridad. Honra el ritmo de ${hex.upperT.name} sobre ${hex.lowerT.name}, escucha las señales de tu intuición y evita forzar aquello que aún está madurando.`
+      };
+    }
+
+    // ---------- ILUSTRACIONES ESTÁTICAS (PUBLIC) CON FALLBACK SVG ----------
+    /**
+     * CONFIGURACIÓN DE RUTA DE IMÁGENES PARA INTEGRACIÓN (Next.js):
+     * - Next.js sirve el contenido de public/ en la raíz, por eso se usa '/hexagramas/'
+     *   (ej. /hexagramas/1.png ... /hexagramas/64.png).
+     * - Si alguna imagen no está disponible, getArtworkSVG() conserva el fallback SVG.
+     */
+    const HEXAGRAM_IMAGES_BASE_PATH = '/hexagramas/';
+
+    function getFallbackSVG(num) {
+      if (num === 1) {
+        return `
+        <svg viewBox="0 0 320 220" class="w-full h-full rounded-xl">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#F6DC84" stop-opacity="0.9"/>
+              <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#0A0C10" stop-opacity="1"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="220" fill="#0A0C10"/>
+          <circle cx="160" cy="105" r="78" fill="url(#g1)"/>
+          <circle cx="160" cy="105" r="64" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <path d="M90 165 C105 120, 145 145, 160 105 C175 65, 215 95, 225 48" fill="none" stroke="#F6DC84" stroke-width="7" stroke-linecap="round"/>
+          <path d="M96 158 C115 125, 142 140, 160 105 C178 72, 206 88, 218 56" fill="none" stroke="#1E5E52" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="226" cy="48" r="9" fill="#F6DC84"/>
+          <path d="M232 45 L246 42 M231 51 L244 54" stroke="#F6DC84" stroke-width="2" stroke-linecap="round"/>
+          <text x="160" y="204" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-size="11" letter-spacing="3">DRAGÓN SOLAR · QIÁN</text>
+        </svg>`;
+      }
+      if (num === 2) {
+        return `
+        <svg viewBox="0 0 320 220" class="w-full h-full rounded-xl">
+          <rect width="320" height="220" fill="#0A0C10"/>
+          <circle cx="160" cy="104" r="72" fill="#123A33" stroke="#D4AF37" stroke-width="2"/>
+          <path d="M160 32 A72 72 0 0 1 160 176 A36 36 0 0 1 160 104 A36 36 0 0 0 160 32 Z" fill="#D4AF37" opacity="0.88"/>
+          <circle cx="160" cy="68" r="9" fill="#0A0C10"/>
+          <circle cx="160" cy="140" r="9" fill="#F1D478"/>
+          <text x="160" y="204" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-size="11" letter-spacing="3">AGUA Y FUEGO · KŪN</text>
+        </svg>`;
+      }
+      if (num === 9) {
+        return `
+        <svg viewBox="0 0 320 220" class="w-full h-full rounded-xl">
+          <defs>
+            <linearGradient id="sky9" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0E1A22"/>
+              <stop offset="55%" stop-color="#123A33"/>
+              <stop offset="100%" stop-color="#0A0C10"/>
+            </linearGradient>
+            <radialGradient id="glow9" cx="50%" cy="32%" r="50%">
+              <stop offset="0%" stop-color="#F1D478" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="220" fill="url(#sky9)"/>
+          <circle cx="160" cy="70" r="85" fill="url(#glow9)"/>
+          <path d="M55 95 C55 72, 95 62, 118 76 C135 55, 185 55, 200 78 C225 65, 265 78, 262 100 C262 114, 240 120, 215 118 L85 118 C65 118, 55 110, 55 95 Z" fill="#1E5E52" opacity="0.55" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.5"/>
+          <path d="M88 86 C95 72, 128 66, 146 78 C162 64, 198 68, 208 86 Z" fill="#F1D478" opacity="0.16"/>
+          <path d="M35 138 C85 124, 130 152, 185 136 C220 126, 250 132, 285 124" fill="none" stroke="#F1D478" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <path d="M50 156 C105 144, 155 170, 210 154 C240 146, 262 148, 290 142" fill="none" stroke="#68D391" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+          <path d="M30 172 C90 162, 145 182, 205 170 C235 164, 260 168, 278 164" fill="none" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" opacity="0.55" stroke-dasharray="6 5"/>
+          <line x1="115" y1="186" x2="205" y2="186" stroke="#D4AF37" stroke-width="2.2" opacity="0.8"/>
+          <text x="160" y="206" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-size="11" letter-spacing="3">VIENTO EN EL CIELO · XIǍO XÙ</text>
+        </svg>`;
+      }
+      const hex = HEX_BY_NUM[num];
+      if (!hex) return '';
+      const bars = hex.fullLines.split('').map((bit, i) => {
+        const y = 148 - i * 16;
+        if (bit === '1') {
+          return `<rect x="96" y="${y}" width="128" height="8" rx="2" fill="#D4AF37" opacity="0.92"/>`;
+        }
+        return `<rect x="96" y="${y}" width="54" height="8" rx="2" fill="#D4AF37" opacity="0.88"/><rect x="170" y="${y}" width="54" height="8" rx="2" fill="#D4AF37" opacity="0.88"/>`;
+      }).join('');
+      return `
+      <svg viewBox="0 0 320 220" class="w-full h-full rounded-xl">
+        <defs>
+          <radialGradient id="hg${num}" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#1E5E52" stop-opacity="0.65"/>
+            <stop offset="65%" stop-color="#0E141B" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#0A0C10" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="320" height="220" fill="url(#hg${num})"/>
+        <circle cx="160" cy="108" r="78" fill="none" stroke="#D4AF37" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+        <text x="160" y="42" text-anchor="middle" fill="#F1D478" font-family="Cinzel, serif" font-size="22">${hex.char}</text>
+        ${bars}
+        <text x="160" y="198" text-anchor="middle" fill="#D4AF37" font-family="Cinzel, serif" font-size="10.5" letter-spacing="2.5">${hex.upperT.name.toUpperCase()} SOBRE ${hex.lowerT.name.toUpperCase()} · #${hex.num}</text>
+      </svg>`;
+    }
+
+    function getArtworkSVG(num) {
+      const hex = HEX_BY_NUM[num];
+      const altText = hex ? `Ilustración Hexagrama ${num} - ${hex.name}` : `Ilustración Hexagrama ${num}`;
+      const imgSrc = `${HEXAGRAM_IMAGES_BASE_PATH}${num}.png`;
+      return `
+        <div class="w-full rounded-xl overflow-hidden bg-[#0A0C10]">
+          <img
+            src="${imgSrc}"
+            alt="${altText}"
+            loading="lazy"
+            class="w-full h-auto max-h-[540px] object-contain rounded-xl bg-[#0A0C10] mx-auto block"
+            onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';"
+          />
+          <div style="display:none;" class="w-full">
+            ${getFallbackSVG(num)}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------- NAVEGACIÓN POR PESTAÑAS ----------
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function switchTab(tabId) {
+      navTabs.forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('border-gold', isActive);
+        btn.classList.toggle('bg-gold/15', isActive);
+        btn.classList.toggle('text-gold-light', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-stone-300', !isActive);
+      });
+      tabPanels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === `tab-${tabId}`);
+      });
+    }
+    navTabs.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    // ---------- ORÁCULO INTERACTIVO ----------
+    let castLines = [];
+    let isCasting = false;
+    let currentPrimaryHex = null;
+    let currentTransformedHex = null;
+
+    function createLineHTML(lineObj, isTransformed = false) {
+      const movingMark = (!isTransformed && lineObj.isMoving)
+        ? `<span class="text-[11px] font-bold ml-1.5 ${lineObj.value === 9 ? 'text-gold-light' : 'text-emerald-300'}">${lineObj.value === 9 ? '○' : '×'}</span>`
+        : '';
+      const barColor = isTransformed
+        ? 'bg-emerald-400/90'
+        : lineObj.isMoving
+          ? (lineObj.value === 9 ? 'bg-gold-light shadow-[0_0_10px_rgba(241,212,120,0.6)]' : 'bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,0.5)]')
+          : 'bg-gold/85';
+
+      if (lineObj.isYang) {
+        return `
+          <div class="flex items-center justify-center w-full line-animate">
+            <div class="h-3.5 w-full rounded-sm ${barColor}"></div>
+            ${movingMark}
+          </div>`;
+      } else {
+        return `
+          <div class="flex items-center justify-center w-full line-animate">
+            <div class="flex w-full gap-3">
+              <div class="h-3.5 flex-1 rounded-sm ${barColor}"></div>
+              <div class="h-3.5 flex-1 rounded-sm ${barColor}"></div>
+            </div>
+            ${movingMark}
+          </div>`;
+      }
+    }
+
+    function updateHexVisuals() {
+      const pVisual = document.getElementById('primary-hex-visual');
+      const tVisual = document.getElementById('transformed-hex-visual');
+      const pInfo = document.getElementById('primary-hex-info');
+      const tInfo = document.getElementById('transformed-hex-info');
+
+      document.getElementById('cast-step-label').textContent = `${castLines.length} / 6`;
+
+      if (castLines.length === 0) {
+        pVisual.innerHTML = `<p class="text-[11px] text-stone-600 text-center">Sin líneas aún</p>`;
+        tVisual.innerHTML = `<p class="text-[11px] text-stone-600 text-center">Solo si hay líneas móviles (6 o 9)</p>`;
+        pInfo.innerHTML = `<p class="text-xs text-stone-500">Esperando las 6 líneas...</p>`;
+        tInfo.innerHTML = `<p class="text-xs text-stone-500">—</p>`;
+        return;
+      }
+
+      pVisual.innerHTML = castLines.map(l => createLineHTML(l, false)).join('');
+
+      const hasMoving = castLines.some(l => l.isMoving);
+      if (castLines.length === 6) {
+        const primaryCode = castLines.map(l => l.isYang ? '1' : '0').join('');
+        currentPrimaryHex = HEX_BY_CODE[primaryCode];
+        pInfo.innerHTML = `
+          <div class="font-serif text-gold-light text-base font-bold">#${currentPrimaryHex.num} ${currentPrimaryHex.char} ${currentPrimaryHex.name}</div>
+          <div class="text-[11px] text-stone-400">${currentPrimaryHex.pinyin} &middot; ${currentPrimaryHex.upperT.name} sobre ${currentPrimaryHex.lowerT.name}</div>
+        `;
+
+        if (hasMoving) {
+          const transformedLines = castLines.map(l => ({
+            ...l,
+            isYang: l.isMoving ? !l.isYang : l.isYang,
+            isMoving: false
+          }));
+          tVisual.innerHTML = transformedLines.map(l => createLineHTML(l, true)).join('');
+          const transCode = transformedLines.map(l => l.isYang ? '1' : '0').join('');
+          currentTransformedHex = HEX_BY_CODE[transCode];
+          tInfo.innerHTML = `
+            <div class="font-serif text-emerald-300 text-base font-bold">#${currentTransformedHex.num} ${currentTransformedHex.char} ${currentTransformedHex.name}</div>
+            <div class="text-[11px] text-stone-400">${currentTransformedHex.pinyin} &middot; ${currentTransformedHex.upperT.name} sobre ${currentTransformedHex.lowerT.name}</div>
+          `;
+          document.getElementById('btn-read-transformed').classList.remove('hidden');
+        } else {
+          currentTransformedHex = null;
+          tVisual.innerHTML = `<p class="text-[11px] text-stone-500 text-center">Sin mutaciones<br>(hexagrama estable)</p>`;
+          tInfo.innerHTML = `<p class="text-xs text-stone-500">Sin transformación</p>`;
+          document.getElementById('btn-read-transformed').classList.add('hidden');
+        }
+
+        document.getElementById('post-cast-actions').classList.remove('hidden');
+        document.getElementById('btn-cast-one').disabled = true;
+        document.getElementById('btn-cast-all').disabled = true;
+        renderOracleReading(currentPrimaryHex, 'Principal');
+      }
+    }
+
+    function simulateSingleThrow() {
+      const coins = [0, 1, 2].map(() => (Math.random() < 0.5 ? 3 : 2));
+      const sum = coins.reduce((a, b) => a + b, 0);
+      let isYang = false;
+      let isMoving = false;
+      let label = '';
+      if (sum === 8) { isYang = true; isMoving = false; label = '8 · Línea Yang joven (fija)'; }
+      else if (sum === 7) { isYang = false; isMoving = false; label = '7 · Línea Yin joven (fija)'; }
+      else if (sum === 9) { isYang = true; isMoving = true; label = '9 · Línea Yang móvil (muta a Yin)'; }
+      else { isYang = false; isMoving = true; label = '6 · Línea Yin móvil (muta a Yang)'; }
+      return { coins, value: sum, isYang, isMoving, label };
+    }
+
+    async function performCast(animate = true) {
+      if (isCasting || castLines.length >= 6) return;
+      isCasting = true;
+      const result = simulateSingleThrow();
+
+      for (let i = 0; i < 3; i++) {
+        const el = document.getElementById(`coin-${i}`);
+        el.classList.remove('flipping');
+        void el.offsetWidth;
+        if (animate) el.classList.add('flipping');
+      }
+
+      await new Promise(r => setTimeout(r, animate ? 650 : 80));
+
+      for (let i = 0; i < 3; i++) {
+        const el = document.getElementById(`coin-${i}`);
+        const isCara = result.coins[i] === 3;
+        el.style.transform = isCara ? 'rotateY(0deg)' : 'rotateY(180deg)';
+        document.getElementById(`coin-label-${i}`).textContent = isCara ? 'Cara (3)' : 'Cruz (2)';
+      }
+
+      castLines.push(result);
+      document.getElementById('last-cast-summary').textContent = `Línea ${castLines.length}: ${result.label}`;
+      updateHexVisuals();
+      isCasting = false;
+    }
+
+    document.getElementById('btn-cast-one').addEventListener('click', () => performCast(true));
+    document.getElementById('btn-cast-all').addEventListener('click', async () => {
+      if (isCasting) return;
+      while (castLines.length < 6) {
+        await performCast(false);
+        await new Promise(r => setTimeout(r, 90));
+      }
+    });
+
+    function resetOracle() {
+      castLines = [];
+      currentPrimaryHex = null;
+      currentTransformedHex = null;
+      document.getElementById('btn-cast-one').disabled = false;
+      document.getElementById('btn-cast-all').disabled = false;
+      document.getElementById('post-cast-actions').classList.add('hidden');
+      document.getElementById('oracle-reading-panel').classList.add('hidden');
+      document.getElementById('last-cast-summary').textContent = 'Pulsa "Lanzar Monedas" para iniciar la consulta.';
+      for (let i = 0; i < 3; i++) {
+        document.getElementById(`coin-label-${i}`).textContent = '—';
+        document.getElementById(`coin-${i}`).style.transform = 'rotateY(0deg)';
+      }
+      updateHexVisuals();
+    }
+    document.getElementById('btn-reset-oracle').addEventListener('click', resetOracle);
+
+    function renderOracleReading(hex, roleLabel) {
+      const panel = document.getElementById('oracle-reading-panel');
+      panel.classList.remove('hidden');
+      const data = getCompleteHexagramData(hex);
+      const movingIndices = roleLabel === 'Principal'
+        ? castLines.map((l, idx) => l.isMoving ? idx + 1 : null).filter(Boolean)
+        : [];
+
+      const movingNote = movingIndices.length
+        ? `<div class="mt-4 rounded-xl bg-jade/20 border border-jade-light/45 p-4 space-y-3 text-center">
+             <div class="text-xs text-emerald-200 font-semibold uppercase tracking-wider">
+               Líneas mutables destacadas (Duque de Chou): ${movingIndices.join(', ')}
+             </div>
+             <div class="grid grid-cols-1 gap-2.5">
+               ${movingIndices.map(lineNum => {
+                 const lineObj = castLines[lineNum - 1];
+                 const lineData = data.lines[lineNum - 1];
+                 const tag = lineObj.value === 9 ? '9 · Yang móvil → Yin' : '6 · Yin móvil → Yang';
+                 return `
+                   <div class="rounded-lg bg-obsidian/80 border border-gold/25 p-3">
+                     <div class="flex flex-wrap items-center justify-center gap-2 mb-1">
+                       <span class="text-xs font-semibold text-gold-light">Línea ${lineNum} &middot; ${lineData ? lineData.title : ''}</span>
+                       <span class="text-[10px] px-2 py-0.5 rounded-full bg-jade/40 text-emerald-200 border border-jade-light/40">${tag}</span>
+                     </div>
+                     <p class="text-xs text-stone-200 leading-relaxed">${lineData ? lineData.text : ''}</p>
+                   </div>
+                 `;
+               }).join('')}
+             </div>
+           </div>`
+        : '';
+
+      panel.innerHTML = `
+        <div class="flex flex-col items-center text-center gap-3 border-b border-gold/20 pb-5 mb-5">
+          <span class="text-[11px] uppercase tracking-widest text-gold">${roleLabel}</span>
+          <div class="mx-auto w-full max-w-md rounded-xl overflow-hidden border border-gold/40 bg-[#0A0C10] shadow-xl p-1 text-center">
+            ${getArtworkSVG(hex.num)}
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold">#${hex.num} ${hex.char} &middot; ${hex.name} (${hex.pinyin})</h3>
+          ${data.subtitle ? `<p class="text-xs text-gold-light/85 italic">${data.subtitle}</p>` : ''}
+          <p class="text-xs text-stone-400">${hex.upperT.symbol} ${hex.upperT.name} sobre ${hex.lowerT.symbol} ${hex.lowerT.name}</p>
+          <button onclick="openHexInLibrary(${hex.num})" class="jade-btn mx-auto mt-2 px-5 py-2 rounded-lg text-xs font-medium cursor-pointer">
+            Abrir en Biblioteca
+          </button>
+        </div>
+        ${movingNote}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+          <div class="rounded-xl bg-obsidian/70 border border-gold/20 p-4 space-y-2 text-center">
+            <h4 class="font-serif text-gold text-sm">Juicio del Rey Wen</h4>
+            <p class="text-sm text-stone-200 leading-relaxed italic">&ldquo;${data.judgment}&rdquo;</p>
+            ${data.judgmentNote ? `<p class="text-xs text-stone-400 leading-relaxed">${data.judgmentNote}</p>` : ''}
+          </div>
+          <div class="rounded-xl bg-obsidian/70 border border-jade-light/30 p-4 space-y-2 text-center">
+            <h4 class="font-serif text-emerald-300 text-sm">Perspectiva de C. G. Jung</h4>
+            <p class="text-sm text-stone-300 leading-relaxed">${data.jung}</p>
+          </div>
+        </div>
+        <div class="mt-4 rounded-xl bg-gold/10 border border-gold/30 p-4 text-center">
+          <h4 class="font-serif text-gold-light text-xs uppercase tracking-wider mb-1">Interpretación General y Consejo</h4>
+          <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">${data.advice}</p>
+        </div>
+      `;
+    }
+    document.getElementById('btn-read-primary').addEventListener('click', () => {
+      if (currentPrimaryHex) renderOracleReading(currentPrimaryHex, 'Principal');
+    });
+    document.getElementById('btn-read-transformed').addEventListener('click', () => {
+      if (currentTransformedHex) renderOracleReading(currentTransformedHex, 'Transformado');
+    });
+
+    // ---------- BIBLIOTECA DE LOS 64 HEXAGRAMAS ----------
+    let activeLibHex = 1;
+
+    function renderLibraryGrid() {
+      const q = document.getElementById('library-search').value.trim().toLowerCase();
+      const filter = document.getElementById('library-filter').value;
+      const grid = document.getElementById('library-grid');
+
+      const filtered = HEXAGRAM_LIST.filter(([num, name, char, pinyin, lower, upper, summary]) => {
+        if (filter === 'featured' && !FEATURED_HEXAGRAMS[num]) return false;
+        if (!q) return true;
+        const hex = HEX_BY_NUM[num];
+        const data = getCompleteHexagramData(hex);
+        const keywordsMatch = data.keywords.some(k => k.toLowerCase().includes(q));
+        return String(num).includes(q)
+          || name.toLowerCase().includes(q)
+          || pinyin.toLowerCase().includes(q)
+          || char.includes(q)
+          || summary.toLowerCase().includes(q)
+          || keywordsMatch
+          || TRIGRAM_BY_KEY[lower].name.toLowerCase().includes(q)
+          || TRIGRAM_BY_KEY[upper].name.toLowerCase().includes(q);
+      });
+
+      grid.innerHTML = filtered.map(([num, name, char, pinyin]) => {
+        const isActive = num === activeLibHex;
+        const isFeat = Boolean(FEATURED_HEXAGRAMS[num]);
+        return `
+          <button onclick="selectLibraryHex(${num})"
+            class="text-left p-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'border-gold bg-gold/15' : 'border-stone-800 bg-obsidian/70 hover:border-gold/45'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold ${isFeat ? 'text-gold-light' : 'text-stone-400'}">#${num}</span>
+              <span class="text-lg leading-none">${char}</span>
+            </div>
+            <div class="text-xs font-medium text-stone-100 truncate">${name}</div>
+            <div class="text-[10px] text-stone-500">${pinyin} &middot; Completo</div>
+          </button>
+        `;
+      }).join('') || `<p class="col-span-2 text-xs text-stone-500 text-center py-8">Sin resultados.</p>`;
+    }
+
+    function selectLibraryHex(num) {
+      activeLibHex = num;
+      renderLibraryGrid();
+      const hex = HEX_BY_NUM[num];
+      const f = getCompleteHexagramData(hex);
+      const detail = document.getElementById('library-detail');
+
+      const barsHTML = hex.fullLines.split('').map(bit => bit === '1'
+        ? `<div class="h-2.5 w-16 rounded-sm bg-gold"></div>`
+        : `<div class="flex w-16 gap-2"><div class="h-2.5 flex-1 rounded-sm bg-gold"></div><div class="h-2.5 flex-1 rounded-sm bg-gold"></div></div>`
+      ).join('');
+
+      detail.innerHTML = `
+        <div class="flex flex-col md:flex-row gap-6 mb-6">
+          <div class="w-full md:w-64 shrink-0 flex flex-col gap-2">
+            <div class="relative w-full rounded-xl overflow-hidden border border-gold/40 bg-[#0A0C10] shadow-xl flex items-center justify-center p-1">
+              ${getArtworkSVG(num)}
+            </div>
+          </div>
+
+          <div class="flex-1">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-gold">Hexagrama ${hex.num} &middot; Completo</span>
+                <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold mt-1">${hex.name} (${hex.char}, ${hex.pinyin})</h3>
+                ${f.subtitle ? `<p class="text-xs text-gold-light/85 italic mt-0.5">${f.subtitle}</p>` : ''}
+                <p class="text-xs text-stone-400 mt-1">${hex.upperT.symbol} ${hex.upperT.name} sobre ${hex.lowerT.symbol} ${hex.lowerT.name}</p>
+              </div>
+              <div class="flex flex-col-reverse gap-1.5 p-2 rounded-lg bg-obsidian border border-gold/20 shrink-0">${barsHTML}</div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-obsidian/75 border border-gold/15 p-3.5 text-xs space-y-1.5">
+              <div class="font-serif uppercase tracking-wider text-gold">Imagen y Estructura</div>
+              <p class="text-stone-300 leading-relaxed">${f.structureDesc}</p>
+              <p class="text-stone-400"><strong class="text-stone-200">Dinámica:</strong> ${f.dynamics}</p>
+            </div>
+
+            <div class="mt-4 space-y-3 text-sm">
+              <div class="rounded-xl bg-obsidian/75 border border-gold/20 p-3.5 space-y-1.5">
+                <div class="font-serif text-xs uppercase tracking-wider text-gold">Juicio del Rey Wen</div>
+                <p class="text-stone-200 italic">&ldquo;${f.judgment}&rdquo;</p>
+                ${f.judgmentNote ? `<p class="text-xs text-stone-400 leading-relaxed">${f.judgmentNote}</p>` : ''}
+              </div>
+              <div class="rounded-xl bg-obsidian/75 border border-stone-800 p-3.5 space-y-1.5">
+                <div class="font-serif text-xs uppercase tracking-wider text-stone-300">Imagen (Confucio)</div>
+                <p class="text-stone-300 italic">&ldquo;${f.confucius}&rdquo;</p>
+                ${f.confuciusNote ? `<p class="text-xs text-stone-400 leading-relaxed">${f.confuciusNote}</p>` : ''}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-jade/15 border border-jade-light/40 p-4 sm:p-5 mb-6">
+          <h4 class="font-serif text-emerald-300 text-sm uppercase tracking-wider mb-1.5">Perspectiva de Carl Gustav Jung</h4>
+          <p class="text-sm text-stone-200 leading-relaxed">${f.jung}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="rounded-xl bg-obsidian/75 border border-gold/20 p-4 text-xs space-y-2">
+            <h4 class="font-serif text-gold uppercase tracking-wider">Hexagramas Vinculados</h4>
+            <p class="text-stone-300"><strong class="text-stone-100">Nuclear (Oculto):</strong> ${f.linked.nuclear}</p>
+            <p class="text-stone-300"><strong class="text-stone-100">Relacionado:</strong> ${f.linked.related}</p>
+          </div>
+          <div class="rounded-xl bg-obsidian/75 border border-jade-light/30 p-4 text-xs space-y-2">
+            <h4 class="font-serif text-emerald-300 uppercase tracking-wider">Palabras Clave</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${f.keywords.map(k => `<span class="px-2 py-0.5 rounded-full bg-jade/25 border border-jade-light/35 text-emerald-100">${k}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-gold-light text-base mb-3">Las 6 Líneas (Duque de Chou)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${f.lines.map(l => `
+              <div class="rounded-xl bg-obsidian/75 border border-stone-800 p-3.5">
+                <div class="text-xs font-semibold text-gold mb-1">Línea ${l.num} &middot; ${l.title}</div>
+                <p class="text-xs text-stone-300 leading-relaxed">${l.text}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl bg-gold/10 border border-gold/30 p-4 sm:p-5">
+          <h4 class="font-serif text-gold-light text-sm uppercase tracking-wider mb-1.5">Interpretación General y Consejo</h4>
+          <p class="text-sm text-stone-200 leading-relaxed">${f.advice}</p>
+        </div>
+      `;
+    }
+
+    function openHexInLibrary(num) {
+      switchTab('library');
+      selectLibraryHex(num);
+    }
+
+    document.getElementById('library-search').addEventListener('input', renderLibraryGrid);
+    document.getElementById('library-filter').addEventListener('change', renderLibraryGrid);
+
+    // ---------- GUÍA Y FILOSOFÍA (BAGUA + TABLA 8x8) ----------
+    function renderGuide() {
+      const baguaGrid = document.getElementById('bagua-grid');
+      baguaGrid.innerHTML = TRIGRAMS.map(t => `
+        <div class="rounded-xl bg-obsidian/80 border border-gold/20 p-4 flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl text-gold-light">${t.symbol}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-jade/30 text-emerald-200 border border-jade-light/30">${t.element}</span>
+          </div>
+          <div class="font-serif text-sm text-stone-100 mt-1">${t.name} (${t.char}, ${t.pinyin})</div>
+          <p class="text-[11px] text-stone-400">${t.attr}</p>
+        </div>
+      `).join('');
+
+      const table = document.getElementById('trigram-matrix');
+      let html = `<thead><tr><th class="p-2 border border-stone-800 bg-obsidian text-gold/80 text-[10px]">Inf \\ Sup</th>`;
+      TRIGRAMS.forEach(up => {
+        html += `<th class="p-2 border border-stone-800 bg-obsidian text-gold-light"><div class="text-base">${up.symbol}</div><div class="text-[10px] text-stone-400">${up.name}</div></th>`;
+      });
+      html += `</tr></thead><tbody>`;
+
+      TRIGRAMS.forEach(low => {
+        html += `<tr><th class="p-2 border border-stone-800 bg-obsidian text-gold-light text-left whitespace-nowrap"><span class="text-base mr-1">${low.symbol}</span><span class="text-[10px]">${low.name}</span></th>`;
+        TRIGRAMS.forEach(up => {
+          const code = low.lines + up.lines;
+          const h = HEX_BY_CODE[code];
+          html += `<td class="p-1.5 border border-stone-800 hover:bg-gold/15 transition cursor-pointer" onclick="openHexInLibrary(${h.num})">
+            <div class="font-bold ${FEATURED_HEXAGRAMS[h.num] ? 'text-gold-light' : 'text-stone-200'}">${h.num}</div>
+            <div class="text-[10px] text-stone-500">${h.char}</div>
+          </td>`;
+        });
+        html += `</tr>`;
+      });
+      html += `</tbody>`;
+      table.innerHTML = html;
+    }
+
+    // ---------- DIARIO DE SINCRONICIDAD (LOCALSTORAGE) ----------
+    const JOURNAL_KEY = 'iching_jung_journal_v1';
+
+    function loadJournal() {
+      try {
+        return JSON.parse(localStorage.getItem(JOURNAL_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveJournal(entries) {
+      localStorage.setItem(JOURNAL_KEY, JSON.stringify(entries));
+      renderJournal();
+    }
+
+    function renderJournal() {
+      const entries = loadJournal();
+      document.getElementById('journal-count').textContent = entries.length;
+      const list = document.getElementById('journal-list');
+
+      if (entries.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-stone-500 text-sm">Aún no has guardado consultas en tu Diario de Sincronicidad.</div>`;
+        return;
+      }
+
+      list.innerHTML = entries.map((e, idx) => `
+        <article class="rounded-xl bg-obsidian/85 border border-gold/20 p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] text-stone-500">${e.date}</span>
+              <h4 class="font-serif text-lg text-gold-light font-semibold">
+                #${e.primaryNum} ${e.primaryName}
+                ${e.transformedNum ? `<span class="text-emerald-300 text-sm font-normal"> → #${e.transformedNum} ${e.transformedName}</span>` : ''}
+              </h4>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="exportJournalEntryPDF(${idx})" class="px-2.5 py-1 rounded-md border border-gold/40 bg-gold/10 hover:bg-gold/25 text-[11px] text-gold-light font-medium transition cursor-pointer">
+                PDF
+              </button>
+              <button onclick="deleteJournalEntry(${idx})" class="text-[11px] text-stone-500 hover:text-red-400 transition cursor-pointer">
+                Eliminar
+              </button>
+            </div>
+          </div>
+          ${e.question ? `<p class="text-xs text-stone-300"><strong class="text-gold/80">Pregunta:</strong> ${e.question}</p>` : ''}
+          ${e.movingLines.length ? `<p class="text-[11px] text-emerald-300">Líneas móviles: ${e.movingLines.join(', ')}</p>` : `<p class="text-[11px] text-stone-500">Sin líneas móviles (hexagrama fijo)</p>`}
+          ${e.notes ? `<p class="text-xs text-stone-300 italic border-l-2 border-gold/40 pl-3">${e.notes}</p>` : ''}
+        </article>
+      `).join('');
+    }
+
+    function deleteJournalEntry(idx) {
+      const entries = loadJournal();
+      entries.splice(idx, 1);
+      saveJournal(entries);
+      showToast('Consulta eliminada del diario.');
+    }
+
+    document.getElementById('btn-save-journal').addEventListener('click', () => {
+      if (!currentPrimaryHex) return;
+      const entries = loadJournal();
+      entries.unshift({
+        date: new Date().toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' }),
+        question: document.getElementById('oracle-question').value.trim(),
+        primaryNum: currentPrimaryHex.num,
+        primaryName: `${currentPrimaryHex.char} ${currentPrimaryHex.name}`,
+        transformedNum: currentTransformedHex ? currentTransformedHex.num : null,
+        transformedName: currentTransformedHex ? `${currentTransformedHex.char} ${currentTransformedHex.name}` : null,
+        movingLines: castLines.map((l, i) => l.isMoving ? i + 1 : null).filter(Boolean),
+        lineValues: castLines.map(l => l.value),
+        notes: document.getElementById('oracle-notes').value.trim()
+      });
+      saveJournal(entries);
+      document.getElementById('oracle-notes').value = '';
+      showToast('Consulta guardada en tu Diario de Sincronicidad.', 'jade');
+    });
+
+    // ---------- EXPORTACIÓN EDITORIAL A PDF (html2pdf.js + Fallback window.print) ----------
+    function buildHexVectorSVGForPDF(bitsString, movingIndices = [], isTransformed = false) {
+      const color = isTransformed ? '#1E5E52' : '#8C6D1F';
+      const movingColor = '#9B2C2C';
+      let rows = '';
+      for (let i = 0; i < 6; i++) {
+        const y = 108 - i * 19;
+        const isYang = bitsString[i] === '1';
+        const isMoving = !isTransformed && movingIndices.includes(i + 1);
+        const fill = isMoving ? movingColor : color;
+        if (isYang) {
+          rows += `<rect x="14" y="${y}" width="118" height="10" rx="2" fill="${fill}"/>`;
+        } else {
+          rows += `<rect x="14" y="${y}" width="51" height="10" rx="2" fill="${fill}"/><rect x="81" y="${y}" width="51" height="10" rx="2" fill="${fill}"/>`;
+        }
+        if (isMoving) {
+          const mark = isYang ? '○' : '×';
+          rows += `<text x="142" y="${y + 9}" font-family="serif" font-size="13" font-weight="bold" fill="${movingColor}">${mark}</text>`;
+        }
+      }
+      return `<svg viewBox="0 0 162 128" width="162" height="128" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 auto;">${rows}</svg>`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildPDFReportHTML({ date, question, notes, primaryHex, transformedHex, movingIndices = [], lineValues = [] }) {
+      const pData = getCompleteHexagramData(primaryHex);
+      const tData = transformedHex ? getCompleteHexagramData(transformedHex) : null;
+
+      const movingLinesHTML = movingIndices.length
+        ? `<div class="pdf-avoid-break" style="margin-top:14px;padding:12px 14px;background:#EFF5F3;border:1px solid #1E5E52;border-radius:8px;">
+             <div style="font-family:Cinzel,Georgia,serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#1E5E52;margin-bottom:8px;">
+               Líneas Mutables Destacadas (Duque de Chou): ${movingIndices.join(', ')}
+             </div>
+             ${movingIndices.map(lineNum => {
+               const lineData = pData.lines[lineNum - 1];
+               const val = lineValues[lineNum - 1];
+               const isYangMoving = val ? val === 9 : primaryHex.fullLines[lineNum - 1] === '1';
+               const badge = isYangMoving ? '9 · Yang móvil → Yin' : '6 · Yin móvil → Yang';
+               return `
+                 <div style="margin-bottom:8px;padding:8px 10px;background:#FFFFFF;border-left:3px solid #8C6D1F;border-radius:4px;">
+                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:11px;">
+                     <strong style="color:#111827;">Línea ${lineNum} · ${escapeHTML(lineData ? lineData.title : '')}</strong>
+                     <span style="color:#1E5E52;font-weight:600;font-size:10px;">${badge}</span>
+                   </div>
+                   <p style="margin:0;font-size:11px;line-height:1.5;color:#1F2937;">${escapeHTML(lineData ? lineData.text : '')}</p>
+                 </div>
+               `;
+             }).join('')}
+           </div>`
+        : `<p style="margin-top:10px;font-size:11px;color:#4B5563;font-style:italic;">No se presentaron líneas mutables en esta tirada (hexagrama estable).</p>`;
+
+      const transformedSection = transformedHex && tData
+        ? `<div class="pdf-page-break" style="margin-top:24px;padding-top:18px;border-top:2px solid #1E5E52;">
+             <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1E5E52;margin-bottom:4px;">Hexagrama Transformado</div>
+             <h2 style="margin:0 0 4px 0;font-family:Cinzel,Georgia,serif;font-size:20px;color:#111827;">
+               #${transformedHex.num} ${transformedHex.char} · ${escapeHTML(transformedHex.name)} (${escapeHTML(transformedHex.pinyin)})
+             </h2>
+             <p style="margin:0 0 12px 0;font-size:11px;color:#4B5563;">
+               ${transformedHex.upperT.symbol} ${escapeHTML(transformedHex.upperT.name)} sobre ${transformedHex.lowerT.symbol} ${escapeHTML(transformedHex.lowerT.name)}
+             </p>
+             <div style="display:flex;gap:16px;align-items:center;justify-content:space-between;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:10px;padding:12px;margin-bottom:14px;">
+               <div style="flex:1;max-width:65%;text-align:center;">
+                 ${getArtworkSVG(transformedHex.num).replace(/max-h-\[540px\]/g, 'max-height:240px').replace(/class="w-full h-full rounded-xl"/g, 'style="width:100%;max-height:220px;border-radius:8px;display:block;margin:0 auto;"').replace(/class="w-full h-auto max-h-\[540px\] object-contain rounded-xl bg-\[#0A0C10\] mx-auto block"/g, 'style="width:100%;max-height:240px;object-fit:contain;border-radius:8px;background:#0A0C10;display:block;margin:0 auto;"')}
+               </div>
+               <div style="width:170px;text-align:center;">
+                 <div style="font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#1E5E52;margin-bottom:4px;">6 Líneas</div>
+                 ${buildHexVectorSVGForPDF(transformedHex.fullLines, [], true)}
+               </div>
+             </div>
+             <div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:8px;">
+               <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">Juicio del Rey Wen</div>
+               <p style="margin:0 0 4px 0;font-size:11.5px;font-style:italic;color:#111827;">&ldquo;${escapeHTML(tData.judgment)}&rdquo;</p>
+               <p style="margin:0;font-size:11px;line-height:1.5;color:#374151;">${escapeHTML(tData.judgmentNote || '')}</p>
+             </div>
+             <div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:8px;">
+               <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:4px;">Imagen (Confucio)</div>
+               <p style="margin:0 0 4px 0;font-size:11.5px;font-style:italic;color:#111827;">&ldquo;${escapeHTML(tData.confucius)}&rdquo;</p>
+               <p style="margin:0;font-size:11px;line-height:1.5;color:#374151;">${escapeHTML(tData.confuciusNote || '')}</p>
+             </div>
+             <div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#EFF5F3;border:1px solid #1E5E52;border-radius:8px;">
+               <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1E5E52;margin-bottom:4px;">Perspectiva de Carl Gustav Jung</div>
+               <p style="margin:0;font-size:11px;line-height:1.55;color:#111827;">${escapeHTML(tData.jung)}</p>
+             </div>
+             <div class="pdf-avoid-break" style="padding:10px 12px;background:#F7F1E1;border:1px solid #8C6D1F;border-radius:8px;">
+               <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">Interpretación General y Consejo</div>
+               <p style="margin:0;font-size:11px;line-height:1.55;color:#111827;">${escapeHTML(tData.advice)}</p>
+             </div>
+           </div>`
+        : '';
+
+      const notesHTML = notes
+        ? `<div class="pdf-avoid-break" style="margin-top:18px;padding:12px 14px;background:#FFFFFF;border:1px dashed #8C6D1F;border-radius:8px;">
+             <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">Notas Personales del Consultante</div>
+             <p style="margin:0;font-size:11px;line-height:1.55;color:#1F2937;white-space:pre-wrap;">${escapeHTML(notes)}</p>
+           </div>`
+        : '';
+
+      return `
+        <div style="font-family:Inter,Georgia,serif;background:#FAF7F0;color:#111827;padding:24px 26px;max-width:780px;margin:0 auto;box-sizing:border-box;">
+          <header style="display:block;border-bottom:2px solid #8C6D1F;padding-bottom:12px;margin-bottom:16px;">
+            <div style="font-family:Cinzel,Georgia,serif;font-size:20px;font-weight:700;letter-spacing:1.5px;color:#8C6D1F;">
+              I CHING Y JUNG
+            </div>
+            <div style="font-size:11px;color:#374151;margin-top:2px;">
+              Sabiduría Ancestral, Psicología Profunda &middot; Psic. Octavio Torres Ramírez
+            </div>
+            <div style="font-size:10px;color:#6B7280;margin-top:6px;">
+              Fecha y hora de la consulta: <strong style="color:#111827;">${escapeHTML(date)}</strong>
+            </div>
+            ${question ? `<div style="margin-top:8px;padding:8px 12px;background:#FFFFFF;border-left:3px solid #1E5E52;border-radius:4px;font-size:11.5px;color:#111827;"><strong>Pregunta / Intención:</strong> ${escapeHTML(question)}</div>` : ''}
+          </header>
+
+          <section style="display:block;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">Hexagrama Principal</div>
+            <h1 style="margin:0 0 4px 0;font-family:Cinzel,Georgia,serif;font-size:22px;color:#111827;">
+              #${primaryHex.num} ${primaryHex.char} · ${escapeHTML(primaryHex.name)} (${escapeHTML(primaryHex.pinyin)})
+            </h1>
+            <p style="margin:0 0 12px 0;font-size:11px;color:#4B5563;">
+              ${primaryHex.upperT.symbol} ${escapeHTML(primaryHex.upperT.name)} sobre ${primaryHex.lowerT.symbol} ${escapeHTML(primaryHex.lowerT.name)}
+            </p>
+
+            <div style="display:flex;gap:16px;align-items:center;justify-content:space-between;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:10px;padding:12px;margin-bottom:14px;">
+              <div style="flex:1;max-width:65%;text-align:center;">
+                ${getArtworkSVG(primaryHex.num).replace(/class="w-full h-full rounded-xl"/g, 'style="width:100%;max-height:220px;border-radius:8px;display:block;margin:0 auto;"').replace(/class="w-full h-auto max-h-\[540px\] object-contain rounded-xl bg-\[#0A0C10\] mx-auto block"/g, 'style="width:100%;max-height:240px;object-fit:contain;border-radius:8px;background:#0A0C10;display:block;margin:0 auto;"')}
+              </div>
+              <div style="width:170px;text-align:center;">
+                <div style="font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">6 Líneas</div>
+                ${buildHexVectorSVGForPDF(primaryHex.fullLines, movingIndices, false)}
+              </div>
+            </div>
+
+            <div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:8px;">
+              <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">Imagen y Estructura</div>
+              <p style="margin:0 0 4px 0;font-size:11px;line-height:1.5;color:#111827;">${escapeHTML(pData.structureDesc)}</p>
+              <p style="margin:0;font-size:10.5px;color:#374151;"><strong>Dinámica:</strong> ${escapeHTML(pData.dynamics)}</p>
+            </div>
+
+            <div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:8px;">
+              <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">Juicio del Rey Wen</div>
+              <p style="margin:0 0 4px 0;font-size:11.5px;font-style:italic;color:#111827;">&ldquo;${escapeHTML(pData.judgment)}&rdquo;</p>
+              <p style="margin:0;font-size:11px;line-height:1.5;color:#374151;">${escapeHTML(pData.judgmentNote || '')}</p>
+            </div>
+
+            <div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:8px;">
+              <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:4px;">Imagen (Confucio)</div>
+              <p style="margin:0 0 4px 0;font-size:11.5px;font-style:italic;color:#111827;">&ldquo;${escapeHTML(pData.confucius)}&rdquo;</p>
+              <p style="margin:0;font-size:11px;line-height:1.5;color:#374151;">${escapeHTML(pData.confuciusNote || '')}</p>
+            </div>
+
+            <div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#EFF5F3;border:1px solid #1E5E52;border-radius:8px;">
+              <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1E5E52;margin-bottom:4px;">Perspectiva de Carl Gustav Jung</div>
+              <p style="margin:0;font-size:11px;line-height:1.55;color:#111827;">${escapeHTML(pData.jung)}</p>
+            </div>
+
+            ${movingLinesHTML}
+
+            <div class="pdf-avoid-break" style="margin-top:12px;margin-bottom:10px;padding:8px 12px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:8px;">
+              <span style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1E5E52;">Palabras clave: </span>
+              <span style="font-size:10.5px;color:#1F2937;">${pData.keywords.map(k => escapeHTML(k)).join(' · ')}</span>
+            </div>
+
+            <div class="pdf-avoid-break" style="padding:10px 12px;background:#F7F1E1;border:1px solid #8C6D1F;border-radius:8px;">
+              <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8C6D1F;margin-bottom:4px;">Interpretación General y Consejo</div>
+              <p style="margin:0;font-size:11px;line-height:1.55;color:#111827;">${escapeHTML(pData.advice)}</p>
+            </div>
+          </section>
+
+          ${transformedSection}
+          ${notesHTML}
+
+          <footer class="pdf-avoid-break" style="display:block;margin-top:20px;padding:12px 14px;border-top:2px solid #8C6D1F;border-radius:8px;background:#F7F1E1;text-align:center;color:#111827;">
+            <div style="font-family:Cinzel,Georgia,serif;font-size:11px;font-weight:700;letter-spacing:0.6px;color:#8C6D1F;">
+              I Ching y Jung: Sabiduría Ancestral, Psicología Profunda
+            </div>
+            <div style="font-size:9.5px;color:#374151;margin-top:3px;">
+              Autor: Psic. Octavio Torres Ramírez
+            </div>
+            <div style="font-size:9.5px;color:#1E5E52;margin-top:5px;font-weight:600;">
+              Adquiere el libro en Amazon:&nbsp;
+              <a href="https://a.co/d/0fXPPW74" style="color:#8C6D1F;text-decoration:underline;">
+                https://a.co/d/0fXPPW74
+              </a>
+            </div>
+            <div style="font-size:8.5px;color:#6B7280;margin-top:5px;">
+              Consulta generada con el oráculo I Ching y Jung
+            </div>
+          </footer>
+        </div>
+      `;
+    }
+
+    async function exportReadingToPDF(payload) {
+      const sheet = document.getElementById('pdf-print-sheet');
+      sheet.innerHTML = buildPDFReportHTML(payload);
+      const safeName = `IChing_Hex${payload.primaryHex.num}_${payload.primaryHex.name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_')}.pdf`;
+
+      if (typeof window.html2pdf === 'function') {
+        try {
+          showToast('Generando PDF de tu consulta...', 'gold');
+          sheet.style.display = 'block';
+          await window.html2pdf().set({
+            margin: [6, 6, 6, 6],
+            filename: safeName,
+            image: { type: 'jpeg', quality: 0.95 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FAF7F0' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+          }).from(sheet).save();
+          sheet.style.display = 'none';
+          showToast('PDF descargado correctamente.', 'jade');
+          return;
+        } catch (err) {
+          sheet.style.display = 'none';
+          console.warn('Fallo html2pdf, usando window.print() como respaldo:', err);
+        }
+      }
+
+      // Respaldo automático con window.print()
+      showToast('Abriendo vista de impresión / Guardar como PDF...', 'gold');
+      setTimeout(() => window.print(), 150);
+    }
+
+    document.getElementById('btn-export-pdf').addEventListener('click', () => {
+      if (!currentPrimaryHex) {
+        showToast('Completa las 6 líneas antes de exportar a PDF.', 'error');
+        return;
+      }
+      exportReadingToPDF({
+        date: new Date().toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' }),
+        question: document.getElementById('oracle-question').value.trim(),
+        notes: document.getElementById('oracle-notes').value.trim(),
+        primaryHex: currentPrimaryHex,
+        transformedHex: currentTransformedHex,
+        movingIndices: castLines.map((l, i) => l.isMoving ? i + 1 : null).filter(Boolean),
+        lineValues: castLines.map(l => l.value)
+      });
+    });
+
+    function exportJournalEntryPDF(idx) {
+      const entries = loadJournal();
+      const e = entries[idx];
+      if (!e) return;
+      const primaryHex = HEX_BY_NUM[e.primaryNum];
+      if (!primaryHex) return;
+      const transformedHex = e.transformedNum ? HEX_BY_NUM[e.transformedNum] : null;
+      exportReadingToPDF({
+        date: e.date,
+        question: e.question || '',
+        notes: e.notes || '',
+        primaryHex,
+        transformedHex,
+        movingIndices: Array.isArray(e.movingLines) ? e.movingLines : [],
+        lineValues: Array.isArray(e.lineValues) ? e.lineValues : []
+      });
+    }
+
+    document.getElementById('btn-clear-journal').addEventListener('click', () => {
+      if (loadJournal().length === 0) return;
+      saveJournal([]);
+      showToast('Diario vaciado.');
+    });
+
+    // ---------- INICIALIZACIÓN ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHexVisuals();
+      renderLibraryGrid();
+      selectLibraryHex(1);
+      renderGuide();
+      renderJournal();
+    });
+  </script>
+</body>
+</html>
