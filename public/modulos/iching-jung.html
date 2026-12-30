@@ -1331,6 +1331,131 @@
       selectLibraryHex(num);
     }
 
+    let activeLibHex = 1;
+
+    function renderLibraryGrid() {
+      const q = document.getElementById('library-search').value.trim().toLowerCase();
+      const filter = document.getElementById('library-filter').value;
+      const grid = document.getElementById('library-grid');
+
+      const filtered = HEXAGRAM_LIST.filter(([num, _name, char, pinyin, lower, upper, summary]) => {
+        const hex = HEX_BY_NUM[num];
+        const b = bookFor(num) || {};
+        const name = bookName(hex);
+        const keys = bookKeywords(hex).join(' ').toLowerCase();
+        if (!q) return true;
+        return String(num).includes(q)
+          || name.toLowerCase().includes(q)
+          || pinyin.toLowerCase().includes(q)
+          || char.includes(q)
+          || (b.imagen || '').toLowerCase().includes(q)
+          || (b.rey_wen || '').toLowerCase().includes(q)
+          || (b.jung || '').toLowerCase().includes(q)
+          || (b.interpretacion || '').toLowerCase().includes(q)
+          || (b.consejo || '').toLowerCase().includes(q)
+          || keys.includes(q)
+          || TRIGRAM_BY_KEY[lower].name.toLowerCase().includes(q)
+          || TRIGRAM_BY_KEY[upper].name.toLowerCase().includes(q);
+      });
+
+      grid.innerHTML = filtered.map(([num, _name, char, pinyin]) => {
+        const isActive = num === activeLibHex;
+        const name = bookName(HEX_BY_NUM[num]);
+        return `
+          <button onclick="selectLibraryHex(${num})"
+            class="text-left p-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'border-gold bg-gold/15' : 'border-stone-800 bg-obsidian/70 hover:border-gold/45'}">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[11px] font-semibold text-gold-light">#${num}</span>
+              <span class="text-lg leading-none">${char}</span>
+            </div>
+            <div class="text-xs font-medium text-stone-100 truncate">${escapeBook(name)}</div>
+            <div class="text-[10px] text-stone-500">${pinyin}</div>
+          </button>
+        `;
+      }).join('') || `<p class="col-span-2 text-xs text-stone-500 text-center py-8">Sin resultados.</p>`;
+    }
+
+    function selectLibraryHex(num) {
+      activeLibHex = num;
+      renderLibraryGrid();
+      const hex = HEX_BY_NUM[num];
+      const b = bookFor(num) || {};
+      const detail = document.getElementById('library-detail');
+
+      const barsHTML = hex.fullLines.split('').map(bit => bit === '1'
+        ? `<div class="h-2.5 w-16 rounded-sm bg-gold"></div>`
+        : `<div class="flex w-16 gap-2"><div class="h-2.5 flex-1 rounded-sm bg-gold"></div><div class="h-2.5 flex-1 rounded-sm bg-gold"></div></div>`
+      ).join('');
+
+      const name = bookName(hex);
+      const kw = bookKeywords(hex);
+      const imgBlock = hasBookText(b.imagen) ? `
+        <div class="rounded-xl bg-obsidian/75 border border-gold/15 p-4 mb-5 text-left">
+          <h4 class="font-serif text-gold text-sm uppercase tracking-wider mb-2 text-center">Imagen</h4>
+          ${renderLongText(b.imagen, 'lib-img-' + num)}
+        </div>` : '';
+      const rwBlock = hasBookText(b.rey_wen) ? `
+        <div class="rounded-xl bg-obsidian/75 border border-gold/20 p-4 mb-5 text-left">
+          <h4 class="font-serif text-gold text-sm uppercase tracking-wider mb-2 text-center">Dictamen del Rey Wen</h4>
+          ${renderLongText(b.rey_wen, 'lib-rw-' + num)}
+        </div>` : '';
+      const jungBlock = hasBookText(b.jung) ? `
+        <div class="rounded-xl bg-jade/15 border border-jade-light/40 p-4 sm:p-5 mb-5 text-left">
+          <h4 class="font-serif text-emerald-300 text-sm uppercase tracking-wider mb-2 text-center">Perspectiva de C. G. Jung</h4>
+          ${renderLongText(b.jung, 'lib-jung-' + num)}
+        </div>` : '';
+      const kwBlock = kw.length ? `
+        <div class="rounded-xl bg-obsidian/75 border border-gold/20 p-4 mb-5 text-left">
+          <h4 class="font-serif text-gold text-sm uppercase tracking-wider mb-2 text-center">Palabras clave</h4>
+          <div class="flex flex-wrap gap-2 justify-center">${kw.map(k => `<span class="px-2.5 py-1 rounded-full bg-gold/10 border border-gold/25 text-xs text-stone-200">${escapeBook(k)}</span>`).join('')}</div>
+        </div>` : '';
+      const interpBlock = hasBookText(b.interpretacion) ? `
+        <div class="rounded-xl bg-gold/10 border border-gold/30 p-4 sm:p-5 mb-5 text-left">
+          <h4 class="font-serif text-gold-light text-sm uppercase tracking-wider mb-2 text-center">Interpretación general</h4>
+          ${renderLongText(b.interpretacion, 'lib-int-' + num)}
+        </div>` : '';
+      const consejoBlock = hasBookText(b.consejo) ? `
+        <div class="rounded-xl bg-obsidian/75 border border-jade-light/30 p-4 sm:p-5 mb-5 text-left">
+          <h4 class="font-serif text-emerald-300 text-sm uppercase tracking-wider mb-2 text-center">Consejo</h4>
+          ${renderLongText(b.consejo, 'lib-con-' + num)}
+        </div>` : '';
+
+      detail.innerHTML = `
+        <div class="flex flex-col md:flex-row gap-6 mb-6">
+          <div class="w-full md:w-64 shrink-0 flex flex-col gap-2">
+            <div class="relative w-full rounded-xl overflow-hidden border border-gold/40 bg-[#0A0C10] shadow-xl flex items-center justify-center p-1">
+              ${getArtworkSVG(num)}
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-xs uppercase tracking-widest text-gold">Hexagrama ${hex.num}</span>
+                <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold mt-1 break-words">#${hex.num} ${hex.char} ? ${escapeBook(name)} (${hex.pinyin})</h3>
+                <p class="text-xs text-stone-400 mt-1">${hex.upperT.symbol} ${hex.upperT.name} sobre ${hex.lowerT.symbol} ${hex.lowerT.name}</p>
+              </div>
+              <div class="flex flex-col-reverse gap-1.5 p-2 rounded-lg bg-obsidian border border-gold/20 shrink-0">${barsHTML}</div>
+            </div>
+          </div>
+        </div>
+
+        ${imgBlock}
+        ${rwBlock}
+        ${jungBlock}
+        ${kwBlock}
+        ${interpBlock}
+        ${consejoBlock}
+
+        <p class="mt-2 text-[11px] text-stone-500 text-center">Textos extraídos de <em>I Ching y Jung: Sabiduría Ancestral, Psicología Profunda</em>, del Psic. Octavio Torres Ramírez. <a href="https://a.co/d/0fXPPW74" target="_blank" rel="noopener noreferrer" class="text-gold-light underline">Comprar el libro</a></p>
+      `;
+    }
+
+    function openHexInLibrary(num) {
+      switchTab('library');
+      selectLibraryHex(num);
+    }
+
     document.getElementById('library-search').addEventListener('input', renderLibraryGrid);
     document.getElementById('library-filter').addEventListener('change', renderLibraryGrid);
 
@@ -1450,6 +1575,12 @@
     });
 
     // ---------- EXPORTACIÓN EDITORIAL A PDF (html2pdf.js + Fallback window.print) ----------
+    function getHexImageTag(num, size = 200, style = '') {
+      const src = `/hexagramas/${num}.png`;
+      const st = style || `width:${size}px;height:auto;display:block;`;
+      return `<img src="${src}" alt="Hexagrama ${num}" style="${st}" />`;
+    }
+
     function buildHexVectorSVGForPDF(bitsString, movingIndices = [], isTransformed = false) {
       const color = isTransformed ? '#1E5E52' : '#8C6D1F';
       const movingColor = '#9B2C2C';
