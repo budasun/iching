@@ -537,8 +537,8 @@
 
   <footer class="border-t border-gold/15 bg-obsidian/80 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col items-center justify-center gap-2 text-xs text-stone-500 text-center">
-      <span>Textos extra?dos de <em>I Ching y Jung: Sabidur?a Ancestral, Psicolog?a Profunda</em>, del Psic. Octavio Torres Ram?rez. <a href="https://a.co/d/0fXPPW74" target="_blank" rel="noopener noreferrer" class="text-gold-light underline underline-offset-2">Comprar el libro</a></span>
-      <span class="text-gold/70">Or?culo interactivo con almacenamiento local</span>
+      <span>Textos extraídos de <em>I Ching y Jung: Sabiduría Ancestral, Psicología Profunda</em>, del Psic. Octavio Torres Ramírez. <a href="https://a.co/d/0fXPPW74" target="_blank" rel="noopener noreferrer" class="text-gold-light underline underline-offset-2">Comprar el libro</a></span>
+      <span class="text-gold/70">Oráculo interactivo con almacenamiento local</span>
     </div>
   </footer>
 
@@ -742,7 +742,9 @@
 
     // ---------- LIBRO (JSON fiel) ----------
     let BOOK_BY_NUM = {};
+    let LINES_BY_NUM = {};
     function bookFor(num) { return BOOK_BY_NUM[num] || null; }
+    function linesFor(num) { return LINES_BY_NUM[num] || null; }
     function bookName(hex) { const b = bookFor(hex.num); return (b && b.nombre) ? b.nombre : hex.name; }
     function escapeBook(str) { return escapeHTML(String(str == null ? '' : str)); }
     function bookKeywords(hex) {
@@ -760,18 +762,22 @@
       return `
         <div id="${idBase}-short">
           <p class="text-sm text-stone-200 leading-relaxed whitespace-pre-line">${short}?</p>
-          <button type="button" class="mt-2 text-xs text-gold-light underline underline-offset-2 cursor-pointer" onclick="(function(){document.getElementById('${idBase}-short').classList.add('hidden');document.getElementById('${idBase}-full').classList.remove('hidden');})()">Leer m?s</button>
+          <button type="button" class="mt-2 text-xs text-gold-light underline underline-offset-2 cursor-pointer" onclick="(function(){document.getElementById('${idBase}-short').classList.add('hidden');document.getElementById('${idBase}-full').classList.remove('hidden');})()">Leer más</button>
         </div>
         <div id="${idBase}-full" class="hidden">
           <p class="text-sm text-stone-200 leading-relaxed whitespace-pre-line">${safe}</p>
           <button type="button" class="mt-2 text-xs text-gold-light underline underline-offset-2 cursor-pointer" onclick="(function(){document.getElementById('${idBase}-full').classList.add('hidden');document.getElementById('${idBase}-short').classList.remove('hidden');})()">Mostrar menos</button>
         </div>`;
     }
+    async function loadJsonUtf8(url) {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' en ' + url);
+      const text = await res.text(); // decodificación explícita UTF-8
+      return JSON.parse(text);
+    }
     async function loadBookData() {
       try {
-        const res = await fetch('/iching-jung-libro.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const data = await loadJsonUtf8('/iching-jung-libro.json');
         BOOK_BY_NUM = {};
         (Array.isArray(data) ? data : []).forEach(item => {
           const n = Number(item.numero);
@@ -785,6 +791,17 @@
       } catch (err) {
         console.error('No se pudo cargar el JSON del libro:', err);
         showToast('No se pudo cargar el JSON del libro. Revisa /iching-jung-libro.json', 'error');
+      }
+      try {
+        const linesData = await loadJsonUtf8('/iching-jung-lineas-fiel.json');
+        LINES_BY_NUM = {};
+        (Array.isArray(linesData) ? linesData : []).forEach(item => {
+          const n = Number(item.numero);
+          if (n >= 1 && n <= 64) LINES_BY_NUM[n] = item.lineas || {};
+        });
+      } catch (err) {
+        console.error('No se pudo cargar el JSON de líneas:', err);
+        showToast('No se pudo cargar el JSON de líneas. Revisa /iching-jung-lineas-fiel.json', 'error');
       }
     }
 
@@ -1159,21 +1176,68 @@
     }
     document.getElementById('btn-reset-oracle').addEventListener('click', resetOracle);
 
+    function getMovingLinesInfo() {
+      return castLines
+        .map((l, idx) => ({ line: idx + 1, ...l }))
+        .filter(l => l.isMoving);
+    }
+
+    function renderMutantLinesBlock(primaryHex) {
+      const moving = getMovingLinesInfo();
+      if (!moving.length) {
+        return `<div class="mt-4 rounded-xl bg-obsidian/70 border border-stone-700 p-4 text-center">
+          <div class="text-xs uppercase tracking-wider text-stone-400 font-semibold">Líneas mutantes</div>
+          <p class="mt-2 text-sm text-stone-300">Sin mutaciones.</p>
+        </div>`;
+      }
+
+      const lineMap = linesFor(primaryHex.num) || {};
+      const isSingle = moving.length === 1;
+      const heading = isSingle
+        ? 'Línea mutante (centro de la lectura)'
+        : `Líneas que mutaron (${moving.length}) · de abajo hacia arriba`;
+
+      const cards = moving.map(m => {
+        const isYangMoving = m.value === 9;
+        const valueLabel = isYangMoving ? '9 · Yang móvil' : '6 · Yin móvil';
+        const mutaA = isYangMoving ? 'yang → yin' : 'yin → yang';
+        const badgeColor = isYangMoving ? 'text-gold-light border-gold/40 bg-gold/10' : 'text-emerald-300 border-jade-light/40 bg-jade/20';
+        const text = (lineMap && Object.prototype.hasOwnProperty.call(lineMap, String(m.line))) ? String(lineMap[String(m.line)] || '').trim() : '';
+        const textHtml = text
+          ? `<p class="mt-3 text-sm text-stone-200 leading-relaxed whitespace-pre-line">${escapeBook(text)}</p>`
+          : `<p class="mt-3 text-xs text-stone-500 italic">Interpretación de línea no disponible en el JSON.</p>`;
+        return `
+          <div class="rounded-xl ${isSingle ? 'border-gold/50 bg-gold/10' : 'border-stone-700 bg-obsidian/70'} border p-4 text-left">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center rounded-full border ${badgeColor} px-2.5 py-1 text-[11px] font-semibold">Línea ${m.line}</span>
+              <span class="text-xs text-stone-300">${valueLabel}</span>
+              <span class="text-xs text-stone-400">· muta a ${mutaA}</span>
+            </div>
+            ${textHtml}
+          </div>`;
+      }).join('');
+
+      const note = isSingle
+        ? `<p class="mt-3 text-xs text-gold-light/90 text-center">Esta única línea mutante es el eje de la lectura.</p>`
+        : `<p class="mt-3 text-xs text-stone-400 text-center">Se muestran en orden de abajo hacia arriba; después conviene leer el hexagrama transformado.</p>`;
+
+      return `
+        <div class="mt-4 rounded-xl ${isSingle ? 'bg-obsidian/80 border-gold/40' : 'bg-obsidian/60 border-jade-light/35'} border p-4 sm:p-5">
+          <div class="text-xs uppercase tracking-wider ${isSingle ? 'text-gold' : 'text-emerald-200'} font-semibold text-center">${heading}</div>
+          <div class="mt-4 space-y-3">${cards}</div>
+          ${note}
+        </div>`;
+    }
+
     function renderOracleReading(hex, roleLabel) {
       const panel = document.getElementById('oracle-reading-panel');
       panel.classList.remove('hidden');
       const b = bookFor(hex.num) || {};
-      const movingIndices = roleLabel === 'Hexagrama principal'
-        ? castLines.map((l, idx) => l.isMoving ? idx + 1 : null).filter(Boolean)
-        : (roleLabel === 'Hexagrama transformado' ? castLines.map((l, idx) => l.isMoving ? idx + 1 : null).filter(Boolean) : []);
-      const movingList = castLines.map((l, idx) => l.isMoving ? (idx + 1) : null).filter(Boolean);
+      const moving = getMovingLinesInfo();
+      const isPrimary = roleLabel === 'Hexagrama principal';
+      const isTransformed = roleLabel === 'Hexagrama transformado';
 
-      const movingNote = movingList.length
-        ? `<div class="mt-4 rounded-xl bg-jade/20 border border-jade-light/45 p-4 space-y-2 text-center">
-             <div class="text-xs text-emerald-200 font-semibold uppercase tracking-wider">L?neas que mutaron: ${movingList.join(', ')}</div>
-             <div class="text-[11px] text-stone-300">${movingList.map(n => { const l = castLines[n-1]; return `L?nea ${n}: ${l && l.label ? l.label : ''}`; }).join(' ? ')}</div>
-           </div>`
-        : `<div class="mt-4 rounded-xl bg-obsidian/70 border border-stone-700 p-3 text-center text-xs text-stone-400">Sin l?neas m?viles: no hay hexagrama transformado.</div>`;
+      const mutantBlock = renderMutantLinesBlock(currentPrimaryHex || hex);
 
       const kw = bookKeywords(hex);
       const imgBlock = (b.imagen && String(b.imagen).trim()) ? `
@@ -1198,134 +1262,36 @@
           </div>` : '';
       const interpBlock = hasBookText(b.interpretacion) ? `
           <div class="rounded-xl bg-gold/10 border border-gold/30 p-4 text-left">
-            <h4 class="font-serif text-gold-light text-sm uppercase tracking-wider mb-2 text-center">Interpretaci?n general</h4>
+            <h4 class="font-serif text-gold-light text-sm uppercase tracking-wider mb-2 text-center">Interpretación general</h4>
             ${renderLongText(b.interpretacion, 'int-' + roleLabel.replace(/\s/g,'') + '-' + hex.num)}
           </div>` : '';
-      const consejoBlock = hasBookText(b.consejo) ? `
-          <div class="rounded-xl bg-obsidian/70 border border-jade-light/30 p-4 text-left">
-            <h4 class="font-serif text-emerald-300 text-sm uppercase tracking-wider mb-2 text-center">Consejo</h4>
-            ${renderLongText(b.consejo, 'con-' + roleLabel.replace(/\s/g,'') + '-' + hex.num)}
-          </div>` : '';
-
-      panel.innerHTML = `
-        <div class="flex flex-col items-center text-center gap-3 border-b border-gold/20 pb-5 mb-5">
-          <span class="text-[11px] uppercase tracking-widest text-gold">${escapeBook(roleLabel)}</span>
-          <div class="mx-auto w-full max-w-md rounded-xl overflow-hidden border border-gold/40 bg-[#0A0C10] shadow-xl p-1 text-center">
-            ${getArtworkSVG(hex.num)}
-          </div>
-          <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold">#${hex.num} ${hex.char} ? ${escapeBook(bookName(hex))} (${hex.pinyin})</h3>
-          <p class="text-xs text-stone-400">${hex.upperT.symbol} ${hex.upperT.name} sobre ${hex.lowerT.symbol} ${hex.lowerT.name}</p>
-          <button onclick="openHexInLibrary(${hex.num})" class="jade-btn mx-auto mt-2 px-5 py-2 rounded-lg text-xs font-medium cursor-pointer">
-            Abrir en Biblioteca
-          </button>
-        </div>
-        ${movingNote}
-        <div class="mt-5 space-y-4">
-          ${imgBlock}
-          ${rwBlock}
-          ${jungBlock}
-          ${kwBlock}
-          ${interpBlock}
-          ${consejoBlock}
-        </div>
-        <p class="mt-5 text-[11px] text-stone-500">Textos extra?dos de <em>I Ching y Jung: Sabidur?a Ancestral, Psicolog?a Profunda</em>, del Psic. Octavio Torres Ram?rez. <a href="https://a.co/d/0fXPPW74" target="_blank" rel="noopener noreferrer" class="text-gold-light underline">Comprar el libro</a></p>
-      `;
-    }
-    document.getElementById('btn-read-primary').addEventListener('click', () => {
-      if (currentPrimaryHex) renderOracleReading(currentPrimaryHex, 'Hexagrama principal');
-    });
-    document.getElementById('btn-read-transformed').addEventListener('click', () => {
-      if (currentTransformedHex) renderOracleReading(currentTransformedHex, 'Hexagrama transformado');
-    });
-
-    // ---------- BIBLIOTECA DE LOS 64 HEXAGRAMAS ----------
-    let activeLibHex = 1;
-
-    function renderLibraryGrid() {
-      const q = document.getElementById('library-search').value.trim().toLowerCase();
-      const filter = document.getElementById('library-filter').value;
-      const grid = document.getElementById('library-grid');
-
-      const filtered = HEXAGRAM_LIST.filter(([num, _name, char, pinyin, lower, upper, summary]) => {
-        const hex = HEX_BY_NUM[num];
-        const b = bookFor(num) || {};
-        const name = bookName(hex);
-        const keys = bookKeywords(hex).join(' ').toLowerCase();
-        if (!q) return true;
-        return String(num).includes(q)
-          || name.toLowerCase().includes(q)
-          || pinyin.toLowerCase().includes(q)
-          || char.includes(q)
-          || (b.imagen || '').toLowerCase().includes(q)
-          || (b.rey_wen || '').toLowerCase().includes(q)
-          || (b.jung || '').toLowerCase().includes(q)
-          || (b.interpretacion || '').toLowerCase().includes(q)
-          || (b.consejo || '').toLowerCase().includes(q)
-          || keys.includes(q)
-          || TRIGRAM_BY_KEY[lower].name.toLowerCase().includes(q)
-          || TRIGRAM_BY_KEY[upper].name.toLowerCase().includes(q);
-      });
-
-      grid.innerHTML = filtered.map(([num, _name, char, pinyin]) => {
-        const isActive = num === activeLibHex;
-        const name = bookName(HEX_BY_NUM[num]);
-        return `
-          <button onclick="selectLibraryHex(${num})"
-            class="text-left p-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'border-gold bg-gold/15' : 'border-stone-800 bg-obsidian/70 hover:border-gold/45'}">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] font-semibold text-gold-light">#${num}</span>
-              <span class="text-lg leading-none">${char}</span>
-            </div>
-            <div class="text-xs font-medium text-stone-100 truncate">${escapeBook(name)}</div>
-            <div class="text-[10px] text-stone-500">${pinyin}</div>
-          </button>
-        `;
-      }).join('') || `<p class="col-span-2 text-xs text-stone-500 text-center py-8">Sin resultados.</p>`;
-    }
-
-    function selectLibraryHex(num) {
-      activeLibHex = num;
-      renderLibraryGrid();
-      const hex = HEX_BY_NUM[num];
-      const b = bookFor(num) || {};
-      const detail = document.getElementById('library-detail');
-
-      const barsHTML = hex.fullLines.split('').map(bit => bit === '1'
-        ? `<div class="h-2.5 w-16 rounded-sm bg-gold"></div>`
-        : `<div class="flex w-16 gap-2"><div class="h-2.5 flex-1 rounded-sm bg-gold"></div><div class="h-2.5 flex-1 rounded-sm bg-gold"></div></div>`
-      ).join('');
-
-      const name = bookName(hex);
-      const kw = bookKeywords(hex);
-      const imgBlock = hasBookText(b.imagen) ? `
-        <div class="rounded-xl bg-obsidian/75 border border-gold/15 p-4 mb-5 text-left">
-          <h4 class="font-serif text-gold text-sm uppercase tracking-wider mb-2 text-center">Imagen</h4>
-          ${renderLongText(b.imagen, 'lib-img-' + num)}
-        </div>` : '';
-      const rwBlock = hasBookText(b.rey_wen) ? `
-        <div class="rounded-xl bg-obsidian/75 border border-gold/20 p-4 mb-5 text-left">
-          <h4 class="font-serif text-gold text-sm uppercase tracking-wider mb-2 text-center">Dictamen del Rey Wen</h4>
-          ${renderLongText(b.rey_wen, 'lib-rw-' + num)}
-        </div>` : '';
-      const jungBlock = hasBookText(b.jung) ? `
-        <div class="rounded-xl bg-jade/15 border border-jade-light/40 p-4 sm:p-5 mb-5 text-left">
-          <h4 class="font-serif text-emerald-300 text-sm uppercase tracking-wider mb-2 text-center">Perspectiva de C. G. Jung</h4>
-          ${renderLongText(b.jung, 'lib-jung-' + num)}
-        </div>` : '';
-      const kwBlock = kw.length ? `
-        <div class="rounded-xl bg-obsidian/75 border border-gold/20 p-4 mb-5 text-left">
-          <h4 class="font-serif text-gold text-sm uppercase tracking-wider mb-2 text-center">Palabras clave</h4>
-          <div class="flex flex-wrap gap-2 justify-center">${kw.map(k => `<span class="px-2.5 py-1 rounded-full bg-gold/10 border border-gold/25 text-xs text-stone-200">${escapeBook(k)}</span>`).join('')}</div>
-        </div>` : '';
-      const interpBlock = hasBookText(b.interpretacion) ? `
-        <div class="rounded-xl bg-gold/10 border border-gold/30 p-4 sm:p-5 mb-5 text-left">
-          <h4 class="font-serif text-gold-light text-sm uppercase tracking-wider mb-2 text-center">Interpretaci?n general</h4>
-          ${renderLongText(b.interpretacion, 'lib-int-' + num)}
-        </div>` : '';
       const consejoBlock = hasBookText(b.consejo) ? `
         <div class="rounded-xl bg-obsidian/75 border border-jade-light/30 p-4 sm:p-5 mb-5 text-left">
           <h4 class="font-serif text-emerald-300 text-sm uppercase tracking-wider mb-2 text-center">Consejo</h4>
           ${renderLongText(b.consejo, 'lib-con-' + num)}
+        </div>` : '';
+
+      const lineMap = linesFor(num) || {};
+      const lineItems = [1,2,3,4,5,6].map(n => {
+        const t = (lineMap && Object.prototype.hasOwnProperty.call(lineMap, String(n))) ? String(lineMap[String(n)] || '').trim() : '';
+        if (!t) return '';
+        const isYangLine = hex.fullLines[n - 1] === '1';
+        const marker = isYangLine ? 'Yang' : 'Yin';
+        return `
+          <details class="group rounded-lg border border-stone-700/70 bg-obsidian/60 overflow-hidden">
+            <summary class="cursor-pointer list-none px-4 py-3 flex items-center justify-between gap-3 text-left">
+              <span class="text-sm text-stone-100"><span class="text-gold font-semibold">Línea ${n}</span> <span class="text-stone-500 text-xs">· ${marker}</span></span>
+              <span class="text-gold text-xs transition group-open:rotate-180">▼</span>
+            </summary>
+            <div class="px-4 pb-4 pt-0 text-sm text-stone-200 leading-relaxed whitespace-pre-line border-t border-stone-800/80">${escapeBook(t)}</div>
+          </details>`;
+      }).filter(Boolean).join('');
+
+      const lineasBlock = lineItems ? `
+        <div class="rounded-xl bg-obsidian/75 border border-gold/20 p-4 sm:p-5 mb-5 text-left">
+          <h4 class="font-serif text-gold text-sm uppercase tracking-wider mb-2 text-center">Las 6 líneas (del libro)</h4>
+          <p class="text-[11px] text-stone-500 text-center mb-3">De abajo hacia arriba (1 = línea inferior, 6 = línea superior).</p>
+          <div class="space-y-2">${lineItems}</div>
         </div>` : '';
 
       detail.innerHTML = `
@@ -1340,7 +1306,7 @@
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <span class="text-xs uppercase tracking-widest text-gold">Hexagrama ${hex.num}</span>
-                <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold mt-1 break-words">#${hex.num} ${hex.char} ? ${escapeBook(name)} (${hex.pinyin})</h3>
+                <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold mt-1 break-words">#${hex.num} ${hex.char} · ${escapeBook(name)} (${hex.pinyin})</h3>
                 <p class="text-xs text-stone-400 mt-1">${hex.upperT.symbol} ${hex.upperT.name} sobre ${hex.lowerT.symbol} ${hex.lowerT.name}</p>
               </div>
               <div class="flex flex-col-reverse gap-1.5 p-2 rounded-lg bg-obsidian border border-gold/20 shrink-0">${barsHTML}</div>
@@ -1354,8 +1320,9 @@
         ${kwBlock}
         ${interpBlock}
         ${consejoBlock}
+        ${lineasBlock}
 
-        <p class="mt-2 text-[11px] text-stone-500 text-center">Textos extra?dos de <em>I Ching y Jung: Sabidur?a Ancestral, Psicolog?a Profunda</em>, del Psic. Octavio Torres Ram?rez. <a href="https://a.co/d/0fXPPW74" target="_blank" rel="noopener noreferrer" class="text-gold-light underline">Comprar el libro</a></p>
+        <p class="mt-2 text-[11px] text-stone-500 text-center">Textos extraídos de <em>I Ching y Jung: Sabiduría Ancestral, Psicología Profunda</em>, del Psic. Octavio Torres Ramírez. <a href="https://a.co/d/0fXPPW74" target="_blank" rel="noopener noreferrer" class="text-gold-light underline">Comprar el libro</a></p>
       `;
     }
 
@@ -1535,14 +1502,23 @@
         </div>`;
       };
 
+      const pLineMap = linesFor(primaryHex.num) || {};
       const movingLinesHTML = movingIndices.length
-        ? `<div class="pdf-avoid-break" style="margin-top:14px;padding:12px 14px;background:#EFF5F3;border:1px solid #1E5E52;border-radius:8px;">
+        ? `<div style="margin-top:14px;padding:12px 14px;background:#EFF5F3;border:1px solid #1E5E52;border-radius:8px;">
              <div style="font-family:Cinzel,Georgia,serif;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#1E5E52;margin-bottom:8px;">
-               L?neas que mutaron: ${movingIndices.join(', ')}
+               ${movingIndices.length === 1 ? 'Línea mutante (centro de la lectura)' : `Líneas que mutaron (${movingIndices.length}) · de abajo hacia arriba`}
              </div>
-             <p style="margin:0;font-size:11px;line-height:1.6;color:#1F2937;">${movingIndices.map(lineNum => { const val = lineValues[lineNum-1]; const badge = val===9 ? '9 (yang m?vil ? yin)' : (val===6 ? '6 (yin m?vil ? yang)' : (val===7 ? '7 (yang joven)' : '8 (yin joven)')); return `L?nea ${lineNum}: ${badge}`; }).join(' ? ')}</p>
+             ${movingIndices.map(lineNum => {
+               const val = lineValues[lineNum-1];
+               const badge = val===9 ? '9 · Yang móvil (muta a yin)' : (val===6 ? '6 · Yin móvil (muta a yang)' : (val===7 ? '7 (yang joven)' : '8 (yin joven)'));
+               const t = (pLineMap && Object.prototype.hasOwnProperty.call(pLineMap, String(lineNum))) ? String(pLineMap[String(lineNum)] || '').trim() : '';
+               return `<div class="pdf-avoid-break" style="margin-top:8px;padding:10px 10px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:6px;">
+                 <div style="font-size:10px;font-weight:700;color:#8C6D1F;margin-bottom:4px;">Línea ${lineNum} · ${badge}</div>
+                 ${t ? `<p style="margin:0;font-size:10.5px;line-height:1.6;color:#1F2937;white-space:pre-line;">${escapeHTML(t)}</p>` : `<p style="margin:0;font-size:10px;color:#6B7280;font-style:italic;">Interpretación de línea no disponible en el JSON.</p>`}
+               </div>`;
+             }).join('')}
            </div>`
-        : `<p style="margin-top:10px;font-size:11px;color:#4B5563;font-style:italic;">Sin l?neas m?viles en esta tirada (hexagrama estable, sin transformado).</p>`;
+        : `<p style="margin-top:10px;font-size:11px;color:#4B5563;font-style:italic;">Sin mutaciones. Hexagrama estable, sin transformado.</p>`;
 
       const transformedSection = transformedHex && tBook
         ? `<div class="pdf-page-break" style="margin-top:24px;padding-top:18px;border-top:2px solid #1E5E52;">
@@ -1561,7 +1537,7 @@
                  ${section('Dictamen del Rey Wen', tBook.rey_wen)}
                  ${section('Perspectiva de C. G. Jung', tBook.jung)}
                  ${kwHtml(tBook)}
-                 ${section('Interpretaci?n general', tBook.interpretacion)}
+                 ${section('Interpretación general', tBook.interpretacion)}
                  ${section('Consejo', tBook.consejo)}
                </div>
              </div>
@@ -1581,12 +1557,12 @@
             <div style="width:50px;height:50px;border-radius:50%;border:2px solid #8C6D1F;background:#111827;color:#D4AF37;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 50px;">?</div>
             <div style="flex:1;">
               <div style="font-family:Cinzel,Georgia,serif;font-size:18px;font-weight:700;letter-spacing:1px;color:#8C6D1F;line-height:1.2;">I Ching y Jung</div>
-              <div style="font-family:'Playfair Display',Georgia,serif;font-size:12px;color:#374151;margin-top:2px;">Sabidur?a Ancestral, Psicolog?a Profunda</div>
+              <div style="font-family:'Playfair Display',Georgia,serif;font-size:12px;color:#374151;margin-top:2px;">Sabiduría Ancestral, Psicología Profunda</div>
               <div style="font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#6B7280;margin-top:4px;">Informe de consulta oracular</div>
             </div>
             <div style="text-align:right;font-size:9.5px;color:#4B5563;line-height:1.5;max-width:220px;">
               <div><strong>Fecha:</strong> ${escapeHTML(date)}</div>
-              <div style="margin-top:4px;"><strong>Pregunta:</strong> ${escapeHTML(question || 'Sin pregunta espec?fica registrada.')}</div>
+              <div style="margin-top:4px;"><strong>Pregunta:</strong> ${escapeHTML(question || 'Sin pregunta específica registrada.')}</div>
             </div>
           </header>
 
@@ -1606,7 +1582,7 @@
                 ${section('Dictamen del Rey Wen', pBook.rey_wen)}
                 ${section('Perspectiva de C. G. Jung', pBook.jung)}
                 ${kwHtml(pBook)}
-                ${section('Interpretaci?n general', pBook.interpretacion)}
+                ${section('Interpretación general', pBook.interpretacion)}
                 ${section('Consejo', pBook.consejo)}
               </div>
             </div>
@@ -1622,10 +1598,10 @@
             </a>
             <div style="flex:1;min-width:0;">
               <div style="font-family:Cinzel,Georgia,serif;font-size:11px;font-weight:700;letter-spacing:0.6px;color:#8C6D1F;">
-                I Ching y Jung: Sabidur?a Ancestral, Psicolog?a Profunda
+                I Ching y Jung: Sabiduría Ancestral, Psicología Profunda
               </div>
               <div style="font-size:9.5px;color:#374151;margin-top:3px;">
-                Autor: Psic. Octavio Torres Ram?rez
+                Autor: Psic. Octavio Torres Ramírez
               </div>
               <div style="font-size:9.5px;color:#1E5E52;margin-top:5px;font-weight:600;">
                 Adquiere el libro en Amazon:&nbsp;
