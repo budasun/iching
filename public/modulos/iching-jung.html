@@ -6,8 +6,7 @@
   <title>I Ching y Jung: Sabiduría Ancestral, Psicología Profunda</title>
   <!-- Tailwind CSS compilado localmente (sin dependencia de CDN; compatible con Firefox) -->
   <link rel="stylesheet" href="/modulos/iching-jung.css" />
-  <!-- html2pdf.js para exportar tiradas a PDF -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- La exportación a PDF usa la vista de impresión nativa del navegador (sin dependencias externas) -->
   <!-- Google Fonts: Cinzel, Playfair Display, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,10 +150,17 @@
     }
 
     /* Estilos de impresión / respaldo PDF */
+    @page {
+      margin: 12mm 10mm;
+    }
     #pdf-print-sheet {
       display: none;
     }
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body {
         background: #FFFFFF !important;
         background-image: none !important;
@@ -171,8 +177,16 @@
         padding: 0 !important;
         background: #FAF7F0 !important;
         color: #111827 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+      }
+      #pdf-print-sheet img {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      #pdf-print-sheet h2,
+      #pdf-print-sheet h3,
+      #pdf-print-sheet h4 {
+        page-break-after: avoid;
+        break-after: avoid-page;
       }
       .pdf-page-break {
         page-break-before: always;
@@ -761,7 +775,7 @@
       const short = escapeBook(t.slice(0, 420)).replace(/\n/g, '<br>');
       return `
         <div id="${idBase}-short">
-          <p class="text-sm text-stone-200 leading-relaxed whitespace-pre-line">${short}?</p>
+          <p class="text-sm text-stone-200 leading-relaxed whitespace-pre-line">${short}…</p>
           <button type="button" class="mt-2 text-xs text-gold-light underline underline-offset-2 cursor-pointer" onclick="(function(){document.getElementById('${idBase}-short').classList.add('hidden');document.getElementById('${idBase}-full').classList.remove('hidden');})()">Leer más</button>
         </div>
         <div id="${idBase}-full" class="hidden">
@@ -1418,7 +1432,7 @@
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <span class="text-xs uppercase tracking-widest text-gold">Hexagrama ${hex.num}</span>
-                <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold mt-1 break-words">${hex.num} ${hex.char} ? ${escapeBook(name)} (${hex.pinyin})</h3>
+                <h3 class="font-serif text-2xl sm:text-3xl gold-gradient-text font-bold mt-1 break-words">${hex.num} ${hex.char} · ${escapeBook(name)} (${hex.pinyin})</h3>
                 <p class="text-xs text-stone-400 mt-1">${hex.upperT.symbol} ${hex.upperT.name} sobre ${hex.lowerT.symbol} ${hex.lowerT.name}</p>
               </div>
               <div class="flex flex-col-reverse gap-1.5 p-2 rounded-lg bg-obsidian border border-gold/20 shrink-0">${barsHTML}</div>
@@ -1560,7 +1574,7 @@
       showToast('Consulta guardada en tu Diario de Sincronicidad.', 'jade');
     });
 
-    // ---------- EXPORTACIÓN EDITORIAL A PDF (html2pdf.js + Fallback window.print) ----------
+    // ---------- EXPORTACIÓN EDITORIAL A PDF (vista de impresión nativa: sin canvas, sin páginas en blanco) ----------
     function getHexImageTag(num, size = 200, style = '') {
       const src = `/hexagramas/${num}.png`;
       const st = style || `width:${size}px;height:auto;display:block;`;
@@ -1615,7 +1629,7 @@
         if (!kw.length) return '';
         return `<div class="pdf-avoid-break" style="margin-bottom:10px;padding:10px 12px;background:#FFFFFF;border:1px solid #D1C7B1;border-radius:8px;">
           <div style="font-family:Cinzel,Georgia,serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8C6D1F;margin-bottom:6px;">Palabras clave</div>
-          <div style="font-size:10px;line-height:1.7;color:#1F2937;">${kw.map(k=>escapeHTML(k)).join(' ? ')}</div>
+          <div style="font-size:10px;line-height:1.7;color:#1F2937;">${kw.map(k=>escapeHTML(k)).join(' · ')}</div>
         </div>`;
       };
 
@@ -1648,7 +1662,7 @@
                  </div>
                </div>
                <div style="flex:1 1 260px;min-width:240px;">
-                 <h2 style="margin:0 0 4px 0;font-family:Cinzel,Georgia,serif;font-size:22px;color:#1E5E52;line-height:1.2;">#${transformedHex.num} ${transformedHex.char} ? ${escapeHTML(tName)}</h2>
+                 <h2 style="margin:0 0 4px 0;font-family:Cinzel,Georgia,serif;font-size:22px;color:#1E5E52;line-height:1.2;">${transformedHex.num} ${transformedHex.char} · ${escapeHTML(tName)}</h2>
                  <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6B7280;margin-bottom:10px;">${transformedHex.upperT.name} sobre ${transformedHex.lowerT.name}</div>
                  ${section('Imagen', tBook.imagen)}
                  ${section('Dictamen del Rey Wen', tBook.rey_wen)}
@@ -1671,7 +1685,7 @@
       return `
         <div style="font-family:'Inter',Arial,sans-serif;color:#111827;background:#FAF7F0;padding:20px 20px 18px 20px;font-size:12px;line-height:1.45;">
           <header style="display:flex;gap:14px;align-items:center;border-bottom:2px solid #8C6D1F;padding-bottom:12px;margin-bottom:16px;">
-            <div style="width:50px;height:50px;border-radius:50%;border:2px solid #8C6D1F;background:#111827;color:#D4AF37;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 50px;">?</div>
+            <div style="width:50px;height:50px;border-radius:50%;border:2px solid #8C6D1F;background:#111827;color:#D4AF37;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 50px;font-family:serif;">☯</div>
             <div style="flex:1;">
               <div style="font-family:Cinzel,Georgia,serif;font-size:18px;font-weight:700;letter-spacing:1px;color:#8C6D1F;line-height:1.2;">I Ching y Jung</div>
               <div style="font-family:'Playfair Display',Georgia,serif;font-size:12px;color:#374151;margin-top:2px;">Sabiduría Ancestral, Psicología Profunda</div>
@@ -1693,7 +1707,7 @@
                 </div>
               </div>
               <div style="flex:1 1 260px;min-width:240px;">
-                <h2 style="margin:0 0 4px 0;font-family:Cinzel,Georgia,serif;font-size:24px;color:#8C6D1F;line-height:1.15;">#${primaryHex.num} ${primaryHex.char} ? ${escapeHTML(pName)}</h2>
+                <h2 style="margin:0 0 4px 0;font-family:Cinzel,Georgia,serif;font-size:24px;color:#8C6D1F;line-height:1.15;">${primaryHex.num} ${primaryHex.char} · ${escapeHTML(pName)}</h2>
                 <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#6B7280;margin-bottom:10px;">${primaryHex.upperT.name} sobre ${primaryHex.lowerT.name}</div>
                 ${section('Imagen', pBook.imagen)}
                 ${section('Dictamen del Rey Wen', pBook.rey_wen)}
@@ -1733,32 +1747,29 @@
     async function exportReadingToPDF(payload) {
       const sheet = document.getElementById('pdf-print-sheet');
       sheet.innerHTML = buildPDFReportHTML(payload);
-      const safeName = `IChing_Hex${payload.primaryHex.num}_${payload.primaryHex.name.replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_')}.pdf`;
-
-      if (typeof window.html2pdf === 'function') {
-        try {
-          showToast('Generando PDF de tu consulta...', 'gold');
-          sheet.style.display = 'block';
-          await window.html2pdf().set({
-            margin: [6, 6, 6, 6],
-            filename: safeName,
-            image: { type: 'jpeg', quality: 0.95 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#FAF7F0' },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
-          }).from(sheet).save();
-          sheet.style.display = 'none';
-          showToast('PDF descargado correctamente.', 'jade');
-          return;
-        } catch (err) {
-          sheet.style.display = 'none';
-          console.warn('Fallo html2pdf, usando window.print() como respaldo:', err);
+      // Mostrar el papel en pantalla un instante, esperar a que carguen sus imágenes
+      // y las fuentes, para que la captura de impresión incluya la lectura completa.
+      const prevDisplay = sheet.style.display;
+      sheet.style.display = 'block';
+      try {
+        await Promise.all(
+          Array.from(sheet.querySelectorAll('img')).map(img =>
+            (typeof img.decode === 'function' && !img.complete)
+              ? img.decode().catch(() => {})
+              : Promise.resolve()
+          )
+        );
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready.catch(() => {});
         }
+        // Un frame extra para que el layout refleje las imágenes ya cargadas
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(null))));
+      } finally {
+        // En pantalla el papel se oculta; por impresión (@media print) se muestra.
+        sheet.style.display = prevDisplay || '';
       }
-
-      // Respaldo automático con window.print()
-      showToast('Abriendo vista de impresión / Guardar como PDF...', 'gold');
-      setTimeout(() => window.print(), 150);
+      showToast('Vista de impresión lista: elige «Guardar como PDF».', 'gold');
+      setTimeout(() => window.print(), 300);
     }
 
     document.getElementById('btn-export-pdf').addEventListener('click', () => {
